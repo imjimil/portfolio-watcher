@@ -47,18 +47,25 @@ async function fetchQuote(config: typeof FUTURES_SYMBOLS[0]): Promise<QuoteResul
     const meta = result.meta || {};
     const indicators = result.indicators || {};
     const quote = indicators.quote?.[0];
-    
+
     if (!quote?.close) return null;
-    
+
     const closes = quote.close.filter((v: number) => v !== null);
     if (closes.length === 0) return null;
-    
+
     // Get today's latest price
     const price = closes[closes.length - 1];
-    
+
     // Get previous close
-    const previousClose = meta.chartPreviousClose ?? meta.previousClose ?? (closes.length > 1 ? closes[closes.length - 2] : price);
-    
+    // We requested 2d range. 
+    // If we have >= 2 points, the second to last is the previous day's close used for the calculation.
+    // This is safer than meta.previousClose which might be relative to the chart start (2 days ago).
+    const previousClose =
+      (closes.length > 1 ? closes[closes.length - 2] : null) ??
+      meta.chartPreviousClose ??
+      meta.previousClose ??
+      price; // Fallback
+
     // Calculate today's change
     const change = price - previousClose;
     const changePercent = previousClose > 0 ? (change / previousClose) * 100 : 0;

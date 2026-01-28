@@ -6,7 +6,7 @@ import { getHistoricalData } from '@/lib/stockService';
 import { calculateHistoricalPortfolioValue } from '@/lib/historicalPortfolio';
 import { formatPercent, cn } from '@/lib/utils';
 import { calculatePeriodPerformance } from '@/lib/portfolioPerformance';
-import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 
 interface PerformanceComparisonProps {
   portfolio: Portfolio | null;
@@ -22,7 +22,7 @@ interface PerformanceData {
 export default function PerformanceComparison({ portfolio, holdings }: PerformanceComparisonProps) {
   const [performanceData, setPerformanceData] = useState<PerformanceData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [period, setPeriod] = useState<'1M' | '3M' | '6M' | '1Y' | 'YTD' | 'ALL'>('1Y');
+  const [period, setPeriod] = useState<'1M' | '3M' | '6M' | '1Y' | 'YTD' | 'ALL'>('YTD');
 
   useEffect(() => {
     const loadBenchmarkData = async () => {
@@ -38,7 +38,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
           '3M': '3mo',
           '6M': '6mo',
           '1Y': '1y',
-          'YTD': 'ytd',
+          'YTD': '1y', // Fetch 1y to ensure we get prev year close
           'ALL': 'max',
         };
         const range = rangeMap[period] || '1y';
@@ -82,26 +82,42 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
         });
         const portfolioReturn = performance.periodGainPercent;
 
-        let sp500Return = 0;
-        if (sp500Data.length >= 2) {
-          const sp500Start = sp500Data[sp500Data.length - 1].price;
-          const sp500End = sp500Data[0].price;
-          if (sp500Start > 0 && sp500Start !== sp500End) {
-            sp500Return = ((sp500End - sp500Start) / sp500Start) * 100;
-          }
-        }
+        // Helper to calculate return
+        const calculateReturn = (data: typeof sp500Data) => {
+          if (data.length < 2) return 0;
 
-        let nasdaqReturn = 0;
-        if (nasdaqData.length >= 2) {
-          const nasdaqStart = nasdaqData[nasdaqData.length - 1].price;
-          const nasdaqEnd = nasdaqData[0].price;
-          if (nasdaqStart > 0 && nasdaqStart !== nasdaqEnd) {
-            nasdaqReturn = ((nasdaqEnd - nasdaqStart) / nasdaqStart) * 100;
-          }
-        }
+          let startPrice = data[data.length - 1].price;
+          const endPrice = data[0].price;
 
-        if (Math.abs(sp500Return) > 500) sp500Return = 0;
-        if (Math.abs(nasdaqReturn) > 500) nasdaqReturn = 0;
+          if (period === 'YTD') {
+            // Find the last available price from previous year
+            const currentYear = new Date().getFullYear();
+            const prevYearData = data.find(d => {
+              const date = new Date(d.date);
+              return date.getFullYear() < currentYear;
+            });
+
+            if (prevYearData) {
+              startPrice = prevYearData.price;
+            } else {
+              // Fallback if no prev year data found in the fetched range (unlikely with 1y fetch)
+              startPrice = data[data.length - 1].price;
+            }
+          } else {
+            startPrice = data[data.length - 1].price;
+          }
+
+          if (startPrice > 0) {
+            return ((endPrice - startPrice) / startPrice) * 100;
+          }
+          return 0;
+        };
+
+        let sp500Return = calculateReturn(sp500Data);
+        let nasdaqReturn = calculateReturn(nasdaqData);
+
+        if (!isFinite(sp500Return)) sp500Return = 0;
+        if (!isFinite(nasdaqReturn)) nasdaqReturn = 0;
 
         setPerformanceData({
           portfolio: portfolioReturn,
@@ -129,7 +145,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
 
   if (loading || !performanceData) {
     return (
-      <div className="bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700/50 p-5 mb-4">
+      <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-sm">
         <div className="flex items-center justify-center h-40">
           <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
         </div>
@@ -141,35 +157,36 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
   const vsSP500 = portfolioReturn - sp500Return;
   const vsNasdaq = portfolioReturn - nasdaqReturn;
 
-  const getIcon = (value: number) => {
-    if (value > 0.5) return <TrendingUp className="h-4 w-4" />;
-    if (value < -0.5) return <TrendingDown className="h-4 w-4" />;
-    return <Minus className="h-4 w-4" />;
+  const getGradient = (value: number) => {
+    if (value >= 0) return 'from-emerald-500/10 to-emerald-500/5 dark:from-emerald-400/10 dark:to-emerald-400/5 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20';
+    return 'from-rose-500/10 to-rose-500/5 dark:from-rose-400/10 dark:to-rose-400/5 text-rose-700 dark:text-rose-400 border-rose-100 dark:border-rose-500/20';
   };
 
-  const getColor = (value: number) => {
-    if (value > 0) return 'text-emerald-600 dark:text-emerald-400';
-    if (value < 0) return 'text-red-500 dark:text-red-400';
-    return 'text-gray-500 dark:text-gray-400';
+  const getValueColor = (value: number) => {
+    if (value >= 0) return 'text-emerald-600 dark:text-emerald-400';
+    return 'text-rose-600 dark:text-rose-400';
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700/50 p-4 sm:p-5 mb-4">
+    <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-sm">
       {/* Header with Period Selector */}
-      <div className="flex items-center justify-between mb-5">
-        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-          Performance Comparison
-        </p>
-        <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-0.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-2">
+          <div className="h-8 w-1 bg-blue-500 rounded-full" />
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white tracking-tight">
+            Performance
+          </h3>
+        </div>
+        <div className="flex gap-1 bg-gray-100/80 dark:bg-gray-800/80 rounded-xl p-1 self-start sm:self-auto">
           {periods.map((p) => (
             <button
               key={p}
               onClick={() => setPeriod(p)}
               className={cn(
-                'px-2 py-1 text-[10px] sm:text-xs font-semibold rounded-md transition-all',
+                'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all duration-200',
                 period === p
-                  ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-700'
+                  ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm ring-1 ring-black/5 dark:ring-white/10'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200/50 dark:hover:bg-gray-700/50'
               )}
             >
               {p}
@@ -178,59 +195,55 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
         </div>
       </div>
 
-      {/* Performance Cards */}
-      <div className="grid grid-cols-3 gap-3 mb-4">
-        {/* Portfolio */}
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-3 text-center">
-          <div className="text-[10px] font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wide mb-1">
-            Portfolio
+      {/* Main Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        {/* Portfolio Card */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-5 text-white shadow-lg shadow-blue-500/20">
+          <div className="absolute top-0 right-0 p-4 opacity-10">
+            <TrendingUp className="h-24 w-24" />
           </div>
-          <div className={cn('text-lg sm:text-xl font-bold tabular-nums', getColor(portfolioReturn))}>
+          <p className="text-blue-100 text-xs font-semibold uppercase tracking-wider mb-2">My Portfolio</p>
+          <div className="text-3xl font-bold tracking-tight mb-1">
             {portfolioReturn >= 0 ? '+' : ''}{formatPercent(portfolioReturn)}
           </div>
+          <p className="text-blue-100/80 text-xs">
+            {period} Return
+          </p>
         </div>
 
-        {/* S&P 500 */}
-        <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-3 text-center">
-          <div className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">
-            S&P 500
+        {/* S&P 500 Card */}
+        <div className="border border-gray-100 dark:border-gray-700 rounded-2xl p-5 bg-gray-50/50 dark:bg-gray-800/50">
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase tracking-wider">S&P 500</p>
+            <div className={cn("px-2 py-0.5 rounded text-[10px] font-bold", sp500Return >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400')}>
+              {sp500Return >= 0 ? 'bullish' : 'bearish'}
+            </div>
           </div>
-          <div className={cn('text-lg sm:text-xl font-bold tabular-nums', getColor(sp500Return))}>
+          <div className={cn("text-2xl font-bold mb-1", getValueColor(sp500Return))}>
             {sp500Return >= 0 ? '+' : ''}{formatPercent(sp500Return)}
           </div>
+          <div className="flex items-center gap-2">
+            <span className={cn("text-xs font-medium px-1.5 py-0.5 rounded", vsSP500 >= 0 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400")}>
+              {vsSP500 >= 0 ? 'Beating by' : 'Trailing by'} {formatPercent(Math.abs(vsSP500))}
+            </span>
+          </div>
         </div>
 
-        {/* NASDAQ */}
-        <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-3 text-center">
-          <div className="text-[10px] font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">
-            NASDAQ
+        {/* Nasdaq Card */}
+        <div className="border border-gray-100 dark:border-gray-700 rounded-2xl p-5 bg-gray-50/50 dark:bg-gray-800/50">
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase tracking-wider">NASDAQ</p>
+            <div className={cn("px-2 py-0.5 rounded text-[10px] font-bold", nasdaqReturn >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400')}>
+              {nasdaqReturn >= 0 ? 'bullish' : 'bearish'}
+            </div>
           </div>
-          <div className={cn('text-lg sm:text-xl font-bold tabular-nums', getColor(nasdaqReturn))}>
+          <div className={cn("text-2xl font-bold mb-1", getValueColor(nasdaqReturn))}>
             {nasdaqReturn >= 0 ? '+' : ''}{formatPercent(nasdaqReturn)}
           </div>
-        </div>
-      </div>
-
-      {/* Comparison Row */}
-      <div className="flex gap-3">
-        <div className={cn(
-          'flex-1 flex items-center justify-between px-3 py-2.5 rounded-xl',
-          vsSP500 >= 0 ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-red-50 dark:bg-red-900/20'
-        )}>
-          <span className="text-xs font-medium text-gray-600 dark:text-gray-300">vs S&P 500</span>
-          <div className={cn('flex items-center gap-1 text-sm font-bold tabular-nums', getColor(vsSP500))}>
-            {getIcon(vsSP500)}
-            {vsSP500 >= 0 ? '+' : ''}{formatPercent(vsSP500)}
-          </div>
-        </div>
-        <div className={cn(
-          'flex-1 flex items-center justify-between px-3 py-2.5 rounded-xl',
-          vsNasdaq >= 0 ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-red-50 dark:bg-red-900/20'
-        )}>
-          <span className="text-xs font-medium text-gray-600 dark:text-gray-300">vs NASDAQ</span>
-          <div className={cn('flex items-center gap-1 text-sm font-bold tabular-nums', getColor(vsNasdaq))}>
-            {getIcon(vsNasdaq)}
-            {vsNasdaq >= 0 ? '+' : ''}{formatPercent(vsNasdaq)}
+          <div className="flex items-center gap-2">
+            <span className={cn("text-xs font-medium px-1.5 py-0.5 rounded", vsNasdaq >= 0 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400")}>
+              {vsNasdaq >= 0 ? 'Beating by' : 'Trailing by'} {formatPercent(Math.abs(vsNasdaq))}
+            </span>
           </div>
         </div>
       </div>

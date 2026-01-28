@@ -50,10 +50,15 @@ async function fetchQuote(idx: { symbol: string; label: string }): Promise<Quote
     if (closes.length === 0) return null;
 
     const price = closes[closes.length - 1];
+    // We requested 2d range. 
+    // If we have >= 2 points, the second to last is the previous day's close used for the calculation.
+    // This is safer than meta.previousClose which might be relative to the chart start (2 days ago).
     const previousClose =
+      (closes.length > 1 ? closes[closes.length - 2] : null) ??
       meta.chartPreviousClose ??
       meta.previousClose ??
-      (closes.length > 1 ? closes[closes.length - 2] : price);
+      price;
+
     const change = price - previousClose;
     const changePercent = previousClose > 0 ? (change / previousClose) * 100 : 0;
 

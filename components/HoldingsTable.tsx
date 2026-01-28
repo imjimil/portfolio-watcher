@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { Holding, Portfolio } from '@/types';
 import { formatCurrency, formatPercent, formatNumber, cn } from '@/lib/utils';
-import { TrendingUp, TrendingDown, Trash2, Bell, ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
+import { TrendingUp, TrendingDown, Trash2, Bell, ChevronUp, ChevronDown, ChevronsUpDown, ArrowRight, Wallet, MoreHorizontal } from 'lucide-react';
 import AddTransactionModal from './AddTransactionModal';
 import HoldingDetailModal from './HoldingDetailModal';
 import CompanyLogo from './CompanyLogo';
@@ -21,8 +21,8 @@ interface HoldingsTableProps {
   onAddTransaction?: (transaction: Omit<import('@/types').Transaction, 'id'>, portfolioId: string) => void;
 }
 
-export default function HoldingsTable({ 
-  holdings, 
+export default function HoldingsTable({
+  holdings,
   sparklineData = {},
   activePortfolio,
   onRowClick,
@@ -77,29 +77,29 @@ export default function HoldingsTable({
 
   const SortIcon = ({ field }: { field: SortField }) => {
     if (sortField !== field) {
-      return <ChevronsUpDown className="h-3 w-3 text-gray-400" />;
+      return <ChevronsUpDown className="h-3 w-3 text-gray-400 opacity-0 group-hover:opacity-50 transition-opacity" />;
     }
-    return sortDirection === 'asc' 
+    return sortDirection === 'asc'
       ? <ChevronUp className="h-3 w-3 text-blue-500" />
       : <ChevronDown className="h-3 w-3 text-blue-500" />;
   };
 
-  const SortableHeader = ({ field, children, align = 'left' }: { 
-    field: SortField; 
-    children: React.ReactNode; 
+  const SortableHeader = ({ field, children, align = 'left' }: {
+    field: SortField;
+    children: React.ReactNode;
     align?: 'left' | 'right' | 'center';
   }) => (
     <th
       onClick={() => handleSort(field)}
       className={cn(
-        'px-5 py-4 text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-700 dark:hover:text-gray-200 transition-colors select-none',
+        'group px-4 py-3 text-[11px] font-bold text-gray-400 uppercase tracking-wider cursor-pointer hover:text-gray-600 dark:hover:text-gray-300 transition-colors select-none bg-gray-50/50 dark:bg-gray-800/50 first:rounded-l-xl last:rounded-r-xl',
         align === 'right' && 'text-right',
         align === 'center' && 'text-center',
-        sortField === field && 'text-blue-600 dark:text-blue-400'
+        sortField === field && 'text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/10'
       )}
     >
       <div className={cn(
-        'flex items-center gap-1',
+        'flex items-center gap-1.5',
         align === 'right' && 'justify-end',
         align === 'center' && 'justify-center'
       )}>
@@ -118,7 +118,7 @@ export default function HoldingsTable({
   const handleAddToWatchlist = async (holding: Holding, e: React.MouseEvent) => {
     e.stopPropagation();
     setAddingToWatchlist(holding.symbol);
-    
+
     try {
       const watchlist = await getWatchlist();
       if (watchlist.some(w => w.symbol === holding.symbol)) {
@@ -136,14 +136,13 @@ export default function HoldingsTable({
           changePercent: stock.changePercent,
           dateAdded: new Date().toISOString(),
         };
-        
+
         const updated = [...watchlist, newItem];
         await saveWatchlist(updated);
-        alert(`${holding.symbol} added to watchlist`);
+        // Toast notification would be better here
       }
     } catch (error) {
       console.error('Error adding to watchlist:', error);
-      alert(`Error adding ${holding.symbol} to watchlist`);
     } finally {
       setAddingToWatchlist(null);
     }
@@ -151,8 +150,14 @@ export default function HoldingsTable({
 
   if (holdings.length === 0) {
     return (
-      <div className="bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700/50 p-8 text-center">
-        <p className="text-gray-500 dark:text-gray-400">No holdings yet. Add a transaction to get started.</p>
+      <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-dashed border-gray-200 dark:border-gray-700 p-12 text-center">
+        <div className="w-16 h-16 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+          <Wallet className="h-8 w-8 text-blue-500" />
+        </div>
+        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">No holdings yet</h3>
+        <p className="text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
+          Start building your portfolio by adding your first transaction.
+        </p>
       </div>
     );
   }
@@ -160,10 +165,10 @@ export default function HoldingsTable({
   return (
     <>
       {/* Mobile Card View - 1 Column Grid */}
-      <div className="md:hidden grid grid-cols-1 gap-3">
+      <div className="md:hidden space-y-3">
         {sortedHoldings.map((holding) => {
           const isPositive = holding.gainLoss >= 0;
-          
+
           return (
             <div
               key={holding.symbol}
@@ -171,50 +176,57 @@ export default function HoldingsTable({
                 setSelectedHolding(holding);
                 setShowDetailModal(true);
               }}
-              className="bg-white dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-700/50 p-4 cursor-pointer active:scale-[0.98] transition-transform"
+              className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-2xl border border-gray-100 dark:border-gray-700/50 p-4 active:scale-[0.98] transition-transform shadow-sm"
             >
-              {/* Header: Symbol & Percentage */}
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="min-w-0 flex items-center gap-3 flex-1">
-                  <CompanyLogo symbol={holding.symbol} name={holding.name} size={36} />
-                  <div className="min-w-0 flex-1">
-                    <span className="font-bold text-base text-gray-900 dark:text-white block truncate">{holding.symbol}</span>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{holding.name}</p>
+              {/* Header: Symbol & Price */}
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div className="flex items-center gap-3">
+                  <CompanyLogo symbol={holding.symbol} name={holding.name} size={40} className="rounded-xl shadow-sm" />
+                  <div>
+                    <span className="font-bold text-base text-gray-900 dark:text-white block">{holding.symbol}</span>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[120px]">{holding.name}</p>
                   </div>
                 </div>
-                <div className={cn(
-                  'flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full',
-                  isPositive 
-                    ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30' 
-                    : 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30'
-                )}>
-                  {isPositive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
-                  {isPositive ? '+' : ''}{formatPercent(holding.gainLossPercent)}
+                <div className="text-right">
+                  <p className="font-bold text-gray-900 dark:text-white tabular-nums">{formatCurrency(holding.currentPrice)}</p>
+                  <div className={cn(
+                    'flex items-center justify-end gap-1 text-xs font-medium',
+                    isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                  )}>
+                    {isPositive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
+                    {formatPercent(holding.gainLossPercent)}
+                  </div>
                 </div>
               </div>
 
-              {/* Stats Grid */}
-              <div className="grid grid-cols-3 gap-3 pt-3 border-t border-gray-100 dark:border-gray-700/50">
+              {/* Stats Bar */}
+              <div className="grid grid-cols-2 gap-4 py-3 border-t border-dashed border-gray-100 dark:border-gray-700/50">
                 <div>
-                  <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-1">Value</p>
-                  <p className="text-sm font-bold text-gray-900 dark:text-white tabular-nums">
-                    {formatCurrency(holding.currentValue)}
-                  </p>
+                  <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">Total Value</p>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white tabular-nums">{formatCurrency(holding.currentValue)}</p>
                 </div>
-                <div>
-                  <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-1">Return</p>
+                <div className="text-right">
+                  <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">Total Return</p>
                   <p className={cn(
-                    'text-sm font-semibold tabular-nums',
-                    isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'
+                    "text-sm font-bold tabular-nums",
+                    isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                   )}>
                     {isPositive ? '+' : ''}{formatCurrency(holding.gainLoss)}
                   </p>
                 </div>
-                <div>
-                  <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-1">Shares</p>
-                  <p className="text-sm font-semibold text-gray-900 dark:text-white tabular-nums">
-                    {formatNumber(holding.quantity)}
-                  </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 pt-3 border-t border-dashed border-gray-100 dark:border-gray-700/50">
+                <div className="flex items-center gap-2">
+                  <div className="h-1.5 flex-1 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <div className="h-full bg-blue-500 rounded-full" style={{ width: `${Math.min(holding.allocation, 100)}%` }} />
+                  </div>
+                  <span className="text-xs font-medium text-gray-500">{formatPercent(holding.allocation, 1)}</span>
+                </div>
+                <div className="flex justify-end items-center gap-2 text-xs text-gray-400">
+                  <span className="font-medium bg-gray-100 dark:bg-gray-700/50 px-2 py-1 rounded-md text-gray-600 dark:text-gray-300">
+                    {formatNumber(holding.quantity)} shares
+                  </span>
                 </div>
               </div>
             </div>
@@ -223,7 +235,7 @@ export default function HoldingsTable({
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700/50 overflow-hidden">
+      <div className="hidden md:block bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
@@ -235,10 +247,10 @@ export default function HoldingsTable({
                 <SortableHeader field="value" align="right">Value</SortableHeader>
                 <SortableHeader field="return" align="right">Return</SortableHeader>
                 <SortableHeader field="allocation" align="center">Alloc</SortableHeader>
-                <th className="px-5 py-4 w-20"></th>
+                <th className="px-4 py-3 w-20"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-50 dark:divide-gray-800/50">
+            <tbody className="divide-y divide-gray-50 dark:divide-gray-700/30">
               {sortedHoldings.map((holding) => {
                 const isPositive = holding.gainLoss >= 0;
 
@@ -249,78 +261,74 @@ export default function HoldingsTable({
                       setSelectedHolding(holding);
                       setShowDetailModal(true);
                     }}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors cursor-pointer"
+                    className="group hover:bg-blue-50/30 dark:hover:bg-blue-900/5 transition-colors cursor-pointer"
                   >
-                    <td className="px-5 py-4">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <CompanyLogo symbol={holding.symbol} name={holding.name} size={36} />
-                        <div className="min-w-0 flex-1">
-                          <div className="font-semibold text-gray-900 dark:text-white truncate">{holding.symbol}</div>
-                          <div className="text-xs text-gray-500 dark:text-gray-400 truncate">{holding.name}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-5 py-4 text-right">
-                      <span className="text-sm text-gray-900 dark:text-white tabular-nums">{formatNumber(holding.quantity, 2)}</span>
-                    </td>
-                    <td className="px-5 py-4 text-right">
-                      <span className="text-sm text-gray-900 dark:text-white tabular-nums">{formatCurrency(holding.averageCost)}</span>
-                    </td>
-                    <td className="px-5 py-4 text-right">
-                      <span className="text-sm font-medium text-gray-900 dark:text-white tabular-nums">{formatCurrency(holding.currentPrice)}</span>
-                    </td>
-                    <td className="px-5 py-4 text-right">
-                      <span className="text-sm font-semibold text-gray-900 dark:text-white tabular-nums">{formatCurrency(holding.currentValue)}</span>
-                    </td>
-                    <td className="px-5 py-4 text-right">
-                      <div className="flex items-center justify-end gap-1.5">
-                        {isPositive ? (
-                          <TrendingUp className="h-4 w-4 text-emerald-500" />
-                        ) : (
-                          <TrendingDown className="h-4 w-4 text-red-500" />
-                        )}
+                    <td className="px-4 py-4">
+                      <div className="flex items-center gap-3">
+                        <CompanyLogo symbol={holding.symbol} name={holding.name} size={42} className="rounded-xl shadow-sm bg-white dark:bg-gray-800" />
                         <div>
-                          <div className={cn(
-                            'text-sm font-semibold tabular-nums',
-                            isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'
-                          )}>
-                            {isPositive ? '+' : ''}{formatCurrency(holding.gainLoss)}
-                          </div>
-                          <div className={cn(
-                            'text-xs tabular-nums',
-                            isPositive ? 'text-emerald-600/70 dark:text-emerald-400/70' : 'text-red-500/70 dark:text-red-400/70'
-                          )}>
-                            {isPositive ? '+' : ''}{formatPercent(holding.gainLossPercent)}
-                          </div>
+                          <div className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{holding.symbol}</div>
+                          <div className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[140px]">{holding.name}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-5 py-4">
-                      <div className="flex items-center justify-center gap-2">
-                        <div className="w-16 bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+                    <td className="px-4 py-4 text-right">
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 tabular-nums bg-gray-50 dark:bg-gray-800/50 px-2 py-1 rounded-md">{formatNumber(holding.quantity, 2)}</span>
+                    </td>
+                    <td className="px-4 py-4 text-right">
+                      <span className="text-sm text-gray-600 dark:text-gray-400 tabular-nums">{formatCurrency(holding.averageCost)}</span>
+                    </td>
+                    <td className="px-4 py-4 text-right">
+                      <div className="flex flex-col items-end">
+                        <span className="text-sm font-bold text-gray-900 dark:text-white tabular-nums">{formatCurrency(holding.currentPrice)}</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-right">
+                      <span className="text-sm font-bold text-gray-900 dark:text-white tabular-nums">{formatCurrency(holding.currentValue)}</span>
+                    </td>
+                    <td className="px-4 py-4 text-right">
+                      <div className="flex flex-col items-end gap-0.5">
+                        <div className={cn(
+                          'flex items-center gap-1 text-sm font-bold tabular-nums',
+                          isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                        )}>
+                          {isPositive ? '+' : ''}{formatCurrency(holding.gainLoss)}
+                        </div>
+                        <div className={cn(
+                          'text-xs font-medium px-1.5 py-0.5 rounded-full tabular-nums inline-flex items-center gap-0.5',
+                          isPositive ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400'
+                        )}>
+                          {isPositive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
+                          {formatPercent(holding.gainLossPercent)}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-xs font-bold text-gray-700 dark:text-gray-300 tabular-nums">
+                          {formatPercent(holding.allocation, 1)}
+                        </span>
+                        <div className="w-16 h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                           <div
-                            className="bg-blue-600 dark:bg-blue-400 h-1.5 rounded-full"
+                            className="bg-blue-500 dark:bg-blue-400 h-full rounded-full"
                             style={{ width: `${Math.min(holding.allocation, 100)}%` }}
                           />
                         </div>
-                        <span className="text-xs text-gray-600 dark:text-gray-400 w-10 tabular-nums">
-                          {formatPercent(holding.allocation, 1)}
-                        </span>
                       </div>
                     </td>
-                    <td className="px-5 py-4" onClick={(e) => e.stopPropagation()}>
-                      <div className="flex items-center justify-end gap-1">
+                    <td className="px-4 py-4" onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button
                           onClick={(e) => handleAddToWatchlist(holding, e)}
                           disabled={addingToWatchlist === holding.symbol}
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-yellow-500 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 transition-colors disabled:opacity-50"
+                          className="p-2 rounded-lg text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors disabled:opacity-50"
                           title="Add to Watchlist"
                         >
                           <Bell className="h-4 w-4" />
                         </button>
                         <button
                           onClick={(e) => handleQuickSell(holding, e)}
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                          className="p-2 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors"
                           title="Sell"
                         >
                           <Trash2 className="h-4 w-4" />

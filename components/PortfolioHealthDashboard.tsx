@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Holding } from '@/types';
 import { formatPercent, cn } from '@/lib/utils';
-import { AlertTriangle, ChevronDown, Shield, PieChart } from 'lucide-react';
+import { AlertTriangle, ChevronDown, Shield, PieChart, Activity, CheckCircle2 } from 'lucide-react';
 
 interface PortfolioHealthDashboardProps {
   holdings: Holding[];
@@ -65,13 +65,13 @@ export default function PortfolioHealthDashboard({ holdings, totalValue }: Portf
   const getScoreColor = (score: number) => {
     if (score >= 80) return 'text-emerald-600 dark:text-emerald-400';
     if (score >= 60) return 'text-amber-600 dark:text-amber-400';
-    return 'text-red-500 dark:text-red-400';
+    return 'text-rose-500 dark:text-rose-400';
   };
 
-  const getScoreGradient = (score: number) => {
-    if (score >= 80) return 'from-emerald-500 to-emerald-400';
-    if (score >= 60) return 'from-amber-500 to-amber-400';
-    return 'from-red-500 to-red-400';
+  const getScoreBg = (score: number) => {
+    if (score >= 80) return 'bg-emerald-500';
+    if (score >= 60) return 'bg-amber-500';
+    return 'bg-rose-500';
   };
 
   const getScoreLabel = (score: number) => {
@@ -81,133 +81,102 @@ export default function PortfolioHealthDashboard({ holdings, totalValue }: Portf
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700/50 p-4 sm:p-5 mb-4">
-      {/* Header Section */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-900/20">
-            <Shield className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-          </div>
-          <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-            Portfolio Health
-          </p>
-        </div>
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="sm:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-        >
-          <ChevronDown className={cn(
-            'h-4 w-4 text-gray-500 transition-transform',
-            isExpanded && 'rotate-180'
-          )} />
-        </button>
-      </div>
-
-      {/* Score Display */}
-      <div className="flex items-center gap-4 mb-4">
-        <div className="relative w-16 h-16 flex-shrink-0">
-          <svg className="w-16 h-16 transform -rotate-90">
-            <circle
-              cx="32"
-              cy="32"
-              r="28"
-              stroke="currentColor"
-              strokeWidth="6"
-              fill="none"
-              className="text-gray-200 dark:text-gray-700"
-            />
-            <circle
-              cx="32"
-              cy="32"
-              r="28"
-              stroke="url(#scoreGradient)"
-              strokeWidth="6"
-              fill="none"
-              strokeLinecap="round"
-              strokeDasharray={`${(diversificationScore / 100) * 175.9} 175.9`}
-            />
-            <defs>
-              <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" className={cn(
-                  diversificationScore >= 80 ? 'stop-emerald-500' : 
-                  diversificationScore >= 60 ? 'stop-amber-500' : 'stop-red-500'
-                )} stopColor={diversificationScore >= 80 ? '#10b981' : diversificationScore >= 60 ? '#f59e0b' : '#ef4444'} />
-                <stop offset="100%" className={cn(
-                  diversificationScore >= 80 ? 'stop-emerald-400' : 
-                  diversificationScore >= 60 ? 'stop-amber-400' : 'stop-red-400'
-                )} stopColor={diversificationScore >= 80 ? '#34d399' : diversificationScore >= 60 ? '#fbbf24' : '#f87171'} />
-              </linearGradient>
-            </defs>
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className={cn('text-lg font-bold tabular-nums', getScoreColor(diversificationScore))}>
-              {diversificationScore}
-            </span>
-          </div>
-        </div>
-        <div className="flex-1">
-          <div className="flex items-center gap-2">
-            <span className={cn('text-sm font-semibold', getScoreColor(diversificationScore))}>
-              {getScoreLabel(diversificationScore)}
-            </span>
-          </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            {holdingsCount} holdings • Diversification score out of 100
-          </p>
-        </div>
-      </div>
-
-      {/* Warnings */}
-      {concentrationWarnings.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          {concentrationWarnings.map((warning, idx) => (
-            <div 
-              key={idx} 
-              className="flex items-center gap-1.5 px-2.5 py-1.5 bg-amber-50 dark:bg-amber-900/20 rounded-lg"
-            >
-              <AlertTriangle className="h-3 w-3 text-amber-600 dark:text-amber-400 flex-shrink-0" />
-              <span className="text-[11px] font-medium text-amber-700 dark:text-amber-300">{warning}</span>
+    <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-sm">
+      <div className="flex flex-col md:flex-row gap-8">
+        {/* Left Side: Score */}
+        <div className="flex-shrink-0 flex flex-col items-center justify-center md:border-r border-gray-100 dark:border-gray-700/50 md:pr-8">
+          <div className="relative w-32 h-32 mb-4">
+            <svg className="w-full h-full transform -rotate-90">
+              {/* Track */}
+              <circle
+                cx="64"
+                cy="64"
+                r="58"
+                stroke="currentColor"
+                strokeWidth="8"
+                fill="none"
+                className="text-gray-100 dark:text-gray-700/30"
+              />
+              {/* Indicator */}
+              <circle
+                cx="64"
+                cy="64"
+                r="58"
+                stroke="currentColor"
+                strokeWidth="8"
+                fill="none"
+                strokeLinecap="round"
+                className={cn("transition-all duration-1000 ease-out", getScoreColor(diversificationScore))}
+                strokeDasharray={`${(diversificationScore / 100) * 364} 364`}
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span className="text-3xl font-extrabold text-gray-900 dark:text-white">{diversificationScore}</span>
+              <span className="text-[10px] uppercase font-bold tracking-wider text-gray-400">Score</span>
             </div>
-          ))}
-        </div>
-      )}
+          </div>
 
-      {/* Top Holdings - Desktop always visible, mobile expandable */}
-      <div className={cn(
-        'sm:block',
-        isExpanded ? 'block' : 'hidden'
-      )}>
-        <div className="flex items-center gap-2 mb-3">
-          <PieChart className="h-3.5 w-3.5 text-gray-400" />
-          <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-            Top Allocations
-          </span>
+          <div className="text-center">
+            <h3 className={cn("text-lg font-bold mb-1", getScoreColor(diversificationScore))}>
+              {getScoreLabel(diversificationScore)}
+            </h3>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Based on {holdingsCount} holdings
+            </p>
+          </div>
         </div>
-        <div className="space-y-2">
-          {topHoldings.map((holding, idx) => (
-            <div key={holding.symbol} className="flex items-center gap-3">
-              <span className="w-4 text-xs font-medium text-gray-400 tabular-nums">{idx + 1}</span>
-              <div className="w-12 text-xs font-semibold text-gray-900 dark:text-white">{holding.symbol}</div>
-              <div className="flex-1">
-                <div className="h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+
+        {/* Right Side: Details */}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between mb-4">
+            <h4 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
+              <Activity className="w-4 h-4 text-gray-400" />
+              Portfolio Composition
+            </h4>
+          </div>
+
+          {/* Top Allocations Bars */}
+          <div className="space-y-3 mb-6">
+            {topHoldings.slice(0, 4).map((holding, idx) => (
+              <div key={holding.symbol} className="group">
+                <div className="flex items-center justify-between text-xs mb-1.5">
+                  <span className="font-semibold text-gray-700 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    {holding.symbol}
+                  </span>
+                  <span className="font-medium text-gray-500 dark:text-gray-400">
+                    {formatPercent(holding.allocation, 1)}
+                  </span>
+                </div>
+                <div className="h-2 w-full bg-gray-100 dark:bg-gray-700/50 rounded-full overflow-hidden">
                   <div
-                    className={cn(
-                      'h-full rounded-full bg-gradient-to-r',
-                      idx === 0 ? 'from-blue-500 to-blue-400' :
-                      idx === 1 ? 'from-indigo-500 to-indigo-400' :
-                      idx === 2 ? 'from-purple-500 to-purple-400' :
-                      idx === 3 ? 'from-pink-500 to-pink-400' :
-                      'from-gray-400 to-gray-300'
+                    className={cn("h-full rounded-full transition-all duration-500",
+                      idx === 0 ? 'bg-blue-500' :
+                        idx === 1 ? 'bg-indigo-500' :
+                          idx === 2 ? 'bg-violet-500' : 'bg-purple-500'
                     )}
-                    style={{ width: `${Math.min(100, holding.allocation)}%` }}
+                    style={{ width: `${Math.min(holding.allocation, 100)}%` }}
                   />
                 </div>
               </div>
-              <span className="w-12 text-xs font-medium text-gray-600 dark:text-gray-400 text-right tabular-nums">
-                {formatPercent(holding.allocation, 1)}
-              </span>
+            ))}
+          </div>
+
+          {/* Warnings / Insights */}
+          {concentrationWarnings.length > 0 ? (
+            <div className="space-y-2">
+              {concentrationWarnings.map((warning, i) => (
+                <div key={i} className="flex items-start gap-2 text-xs bg-amber-50 dark:bg-amber-900/10 text-amber-700 dark:text-amber-400 p-3 rounded-xl border border-amber-100 dark:border-amber-900/20">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span className="font-medium">{warning}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          ) : (
+            <div className="flex items-center gap-2 text-xs bg-emerald-50 dark:bg-emerald-900/10 text-emerald-700 dark:text-emerald-400 p-3 rounded-xl border border-emerald-100 dark:border-emerald-900/20">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span className="font-medium">Your portfolio is well diversified!</span>
+            </div>
+          )}
         </div>
       </div>
     </div>

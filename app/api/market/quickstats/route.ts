@@ -32,10 +32,23 @@ async function fetchQuote(symbol: string): Promise<QuickStatResult | null> {
     if (!result) return null;
 
     const meta = result.meta || {};
+    const indicators = result.indicators || {};
+    const quote = indicators.quote?.[0] || {};
+    const closes = (quote.close || []).filter((v: number) => v !== null);
+
     const config = QUICK_STATS_SYMBOLS.find((s) => s.symbol === symbol);
 
-    const price = meta.regularMarketPrice ?? 0;
-    const previousClose = meta.chartPreviousClose ?? meta.previousClose ?? price;
+    // Prefer using the last close from the chart as the current price to match the change calculation
+    // Fallback to regularMarketPrice if array is empty (shouldn't happen with valid data)
+    const price = closes.length > 0 ? closes[closes.length - 1] : (meta.regularMarketPrice ?? 0);
+
+    // Calculate previous close relative to the price point
+    const previousClose =
+      (closes.length > 1 ? closes[closes.length - 2] : null) ??
+      meta.chartPreviousClose ??
+      meta.previousClose ??
+      price;
+
     const change = price - previousClose;
     const changePercent = previousClose ? (change / previousClose) * 100 : 0;
 
@@ -47,7 +60,7 @@ async function fetchQuote(symbol: string): Promise<QuickStatResult | null> {
       change,
       changePercent,
       previousClose,
-      marketState: meta.marketState,
+      marketState: meta.marketState || 'REGULAR',
     };
   } catch (error) {
     console.error(`Error fetching ${symbol}:`, error);

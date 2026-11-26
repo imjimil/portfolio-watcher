@@ -74,7 +74,7 @@ export default function Navbar() {
           <div className="flex h-14 items-center justify-between">
             {/* Logo */}
             <Link href={user ? "/dashboard" : "/"} className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-linear-to-br from-emerald-500 to-blue-600 flex items-center justify-center">
                 <TrendingUp className="h-5 w-5 text-white" />
               </div>
               <span className="text-lg font-bold text-gray-900 dark:text-white hidden sm:block">
@@ -93,7 +93,7 @@ export default function Navbar() {
                     className={cn(
                       'flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
                       isActive(item.href)
-                        ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
+                        ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-xs'
                         : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                     )}
                   >
@@ -130,7 +130,7 @@ export default function Navbar() {
                       profileMenuOpen && 'bg-gray-100 dark:bg-gray-800'
                     )}
                   >
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-sm font-medium">
+                    <div className="w-8 h-8 rounded-full bg-linear-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-sm font-medium">
                       {user.email?.[0]?.toUpperCase() || 'U'}
                     </div>
                     <ChevronDown className={cn(

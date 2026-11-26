@@ -20,8 +20,8 @@ import {
   Smartphone,
   Check,
   ArrowUpRight,
-  Twitter,
-  Github,
+  AtSign as Twitter,
+  Code as Github,
   Mail,
 } from 'lucide-react';
 
@@ -120,9 +120,9 @@ export default function LandingPage() {
       {/* Animated Background */}
       <div className="fixed inset-0 z-0">
         {/* Gradient Mesh */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/20 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-violet-900/15 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-emerald-900/20 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,var(--tw-gradient-stops))] from-violet-900/15 via-transparent to-transparent" />
         
         {/* Animated Orbs */}
         <div 
@@ -177,7 +177,7 @@ export default function LandingPage() {
           <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
             <div className="flex h-16 sm:h-20 items-center justify-between">
               <Link href="/" className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                <div className="w-9 h-9 rounded-xl bg-linear-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/25">
                   <TrendingUp className="h-5 w-5 text-white" />
                 </div>
                 <span className="text-xl font-bold tracking-tight">Portfolio</span>
@@ -217,7 +217,7 @@ export default function LandingPage() {
           <div className="max-w-4xl mx-auto text-center">
             {/* Badge */}
             <div
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-8 transition-all duration-1000 ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs mb-8 transition-all duration-1000 ${
                 mounted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
               }`}
             >
@@ -236,7 +236,7 @@ export default function LandingPage() {
             >
               Your wealth,
               <br />
-              <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-emerald-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
                 beautifully tracked
               </span>
             </h1>
@@ -260,7 +260,7 @@ export default function LandingPage() {
               <button
                 onClick={() => handleNavigation('/signup')}
                 disabled={isNavigating}
-                className="group w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-full font-semibold text-base hover:from-emerald-400 hover:to-emerald-500 transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105 active:scale-100 flex items-center justify-center gap-2"
+                className="group w-full sm:w-auto px-8 py-4 bg-linear-to-r from-emerald-500 to-emerald-600 text-white rounded-full font-semibold text-base hover:from-emerald-400 hover:to-emerald-500 transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105 active:scale-100 flex items-center justify-center gap-2"
               >
                 Start Free Trial
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -288,8 +288,8 @@ export default function LandingPage() {
                     key={idx}
                     className="relative group"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <div className="relative bg-white/[0.03] backdrop-blur-sm border border-white/5 rounded-2xl p-4 sm:p-6 hover:border-white/10 transition-colors">
+                    <div className="absolute inset-0 bg-linear-to-b from-white/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="relative bg-white/3 backdrop-blur-xs border border-white/5 rounded-2xl p-4 sm:p-6 hover:border-white/10 transition-colors">
                       <Icon className="h-5 w-5 text-gray-500 mb-3 mx-auto" />
                       <div className="text-2xl sm:text-3xl font-bold mb-1">{stat.value}</div>
                       <div className="text-xs sm:text-sm text-gray-500">{stat.label}</div>
@@ -307,7 +307,7 @@ export default function LandingPage() {
             }`}
           >
             {/* Glow Effect */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/20 via-blue-500/20 to-violet-500/20 rounded-3xl blur-2xl opacity-50" />
+            <div className="absolute -inset-4 bg-linear-to-r from-emerald-500/20 via-blue-500/20 to-violet-500/20 rounded-3xl blur-2xl opacity-50" />
             
             {/* Browser Frame */}
             <div className="relative bg-[#12121a] rounded-2xl sm:rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
@@ -329,7 +329,7 @@ export default function LandingPage() {
               <div className="p-4 sm:p-8">
                 <div className="grid grid-cols-12 gap-4 sm:gap-6">
                   {/* Main Chart Area */}
-                  <div className="col-span-12 lg:col-span-8 bg-white/[0.02] rounded-xl p-4 sm:p-6 border border-white/5">
+                  <div className="col-span-12 lg:col-span-8 bg-white/2 rounded-xl p-4 sm:p-6 border border-white/5">
                     <div className="flex items-center justify-between mb-6">
                       <div>
                         <div className="text-2xl sm:text-3xl font-bold">$127,845.32</div>
@@ -377,7 +377,7 @@ export default function LandingPage() {
                   {/* Side Panel */}
                   <div className="col-span-12 lg:col-span-4 space-y-4 sm:space-y-6">
                     {/* Holdings */}
-                    <div className="bg-white/[0.02] rounded-xl p-4 border border-white/5">
+                    <div className="bg-white/2 rounded-xl p-4 border border-white/5">
                       <div className="text-sm font-medium text-gray-400 mb-4">Top Holdings</div>
                       {[
                         { symbol: 'AAPL', name: 'Apple Inc', value: '$24,350', change: '+2.4%', positive: true },
@@ -400,7 +400,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Allocation */}
-                    <div className="bg-white/[0.02] rounded-xl p-4 border border-white/5">
+                    <div className="bg-white/2 rounded-xl p-4 border border-white/5">
                       <div className="text-sm font-medium text-gray-400 mb-4">Allocation</div>
                       <div className="flex items-center gap-4">
                         <div className="w-20 h-20 rounded-full border-4 border-emerald-500 border-t-blue-500 border-l-violet-500" />
@@ -439,7 +439,7 @@ export default function LandingPage() {
             <h2 className="text-3xl sm:text-5xl font-bold mb-4">
               Everything you need to
               <br />
-              <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
                 master your investments
               </span>
             </h2>
@@ -457,9 +457,9 @@ export default function LandingPage() {
                   key={idx}
                   className="group relative"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative bg-white/[0.02] backdrop-blur-sm border border-white/5 rounded-xl sm:rounded-2xl p-4 sm:p-8 hover:border-white/10 transition-all duration-500 h-full">
-                    <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-3 sm:mb-5 shadow-lg`}>
+                  <div className="absolute inset-0 bg-linear-to-b from-white/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative bg-white/2 backdrop-blur-xs border border-white/5 rounded-xl sm:rounded-2xl p-4 sm:p-8 hover:border-white/10 transition-all duration-500 h-full">
+                    <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-linear-to-br ${feature.gradient} flex items-center justify-center mb-3 sm:mb-5 shadow-lg`}>
                       <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
                     <h3 className="text-sm sm:text-lg font-semibold mb-1.5 sm:mb-3">{feature.title}</h3>
@@ -483,7 +483,7 @@ export default function LandingPage() {
             <h2 className="text-3xl sm:text-5xl font-bold mb-4">
               Join thousands of
               <br />
-              <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
                 happy investors
               </span>
             </h2>
@@ -493,7 +493,7 @@ export default function LandingPage() {
             {testimonials.map((testimonial, idx) => (
               <div
                 key={idx}
-                className="bg-white/[0.02] backdrop-blur-sm border border-white/5 rounded-2xl p-6 sm:p-8 hover:border-white/10 transition-colors"
+                className="bg-white/2 backdrop-blur-xs border border-white/5 rounded-2xl p-6 sm:p-8 hover:border-white/10 transition-colors"
               >
                 {/* Stars */}
                 <div className="flex gap-1 mb-4">
@@ -507,7 +507,7 @@ export default function LandingPage() {
                 
                 {/* Author */}
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-blue-500 flex items-center justify-center text-sm font-semibold">
+                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-emerald-500 to-blue-500 flex items-center justify-center text-sm font-semibold">
                     {testimonial.avatar}
                   </div>
                   <div>
@@ -532,7 +532,7 @@ export default function LandingPage() {
             <h2 className="text-3xl sm:text-5xl font-bold mb-4">
               Simple, transparent
               <br />
-              <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
                 pricing
               </span>
             </h2>
@@ -543,7 +543,7 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Free Plan */}
-            <div className="flex flex-col bg-white/[0.02] border border-white/5 rounded-2xl p-8 hover:border-white/10 transition-colors">
+            <div className="flex flex-col bg-white/2 border border-white/5 rounded-2xl p-8 hover:border-white/10 transition-colors">
               <div className="text-sm font-medium text-gray-400 mb-2">Starter</div>
               <div className="flex items-baseline gap-1 mb-4">
                 <span className="text-4xl font-bold">$0</span>
@@ -551,7 +551,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm text-gray-400 mb-6">Perfect for getting started with portfolio tracking.</p>
               
-              <ul className="space-y-3 mb-8 flex-grow">
+              <ul className="space-y-3 mb-8 grow">
                 {[
                   'Up to 2 portfolios',
                   'Real-time stock prices',
@@ -560,7 +560,7 @@ export default function LandingPage() {
                   'Mobile app access',
                 ].map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
-                    <Check className="h-4 w-4 text-emerald-400 flex-shrink-0" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -575,7 +575,7 @@ export default function LandingPage() {
             </div>
 
             {/* Pro Plan */}
-            <div className="relative flex flex-col bg-gradient-to-b from-emerald-500/10 to-transparent border border-emerald-500/20 rounded-2xl p-8">
+            <div className="relative flex flex-col bg-linear-to-b from-emerald-500/10 to-transparent border border-emerald-500/20 rounded-2xl p-8">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                 <div className="px-3 py-1 bg-emerald-500 rounded-full text-xs font-semibold text-black">
                   Most Popular
@@ -589,7 +589,7 @@ export default function LandingPage() {
               </div>
               <p className="text-sm text-gray-400 mb-6">For serious investors who want the full experience.</p>
               
-              <ul className="space-y-3 mb-8 flex-grow">
+              <ul className="space-y-3 mb-8 grow">
                 {[
                   'Unlimited portfolios',
                   'Real-time data + pre/post market',
@@ -600,7 +600,7 @@ export default function LandingPage() {
                   'API access',
                 ].map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
-                    <Check className="h-4 w-4 text-emerald-400 flex-shrink-0" />
+                    <Check className="h-4 w-4 text-emerald-400 shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -620,7 +620,7 @@ export default function LandingPage() {
       {/* Final CTA */}
       <section className="relative py-24 sm:py-32">
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl relative z-10">
-          <div className="relative bg-gradient-to-r from-emerald-500/10 via-blue-500/10 to-violet-500/10 rounded-3xl p-8 sm:p-12 border border-white/10 overflow-hidden">
+          <div className="relative bg-linear-to-r from-emerald-500/10 via-blue-500/10 to-violet-500/10 rounded-3xl p-8 sm:p-12 border border-white/10 overflow-hidden">
             {/* Background Glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2 bg-emerald-500/20 blur-[100px]" />
             
@@ -653,7 +653,7 @@ export default function LandingPage() {
             {/* Brand */}
             <div className="col-span-2 md:col-span-1">
               <Link href="/" className="flex items-center gap-2.5 mb-4">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-linear-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
                   <TrendingUp className="h-5 w-5 text-white" />
                 </div>
                 <span className="text-xl font-bold">Portfolio</span>

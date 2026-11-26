@@ -176,12 +176,12 @@ export default function HoldingsTable({
                 setSelectedHolding(holding);
                 setShowDetailModal(true);
               }}
-              className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-2xl border border-gray-100 dark:border-gray-700/50 p-4 active:scale-[0.98] transition-transform shadow-sm"
+              className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-2xl border border-gray-100 dark:border-gray-700/50 p-4 active:scale-[0.98] transition-transform shadow-xs"
             >
               {/* Header: Symbol & Price */}
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div className="flex items-center gap-3">
-                  <CompanyLogo symbol={holding.symbol} name={holding.name} size={40} className="rounded-xl shadow-sm" />
+                  <CompanyLogo symbol={holding.symbol} name={holding.name} size={40} className="rounded-xl shadow-xs" />
                   <div>
                     <span className="font-bold text-base text-gray-900 dark:text-white block">{holding.symbol}</span>
                     <p className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[120px]">{holding.name}</p>
@@ -235,7 +235,7 @@ export default function HoldingsTable({
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden md:block bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden shadow-sm">
+      <div className="hidden md:block bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100 dark:border-gray-700/50 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
@@ -265,7 +265,7 @@ export default function HoldingsTable({
                   >
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
-                        <CompanyLogo symbol={holding.symbol} name={holding.name} size={42} className="rounded-xl shadow-sm bg-white dark:bg-gray-800" />
+                        <CompanyLogo symbol={holding.symbol} name={holding.name} size={42} className="rounded-xl shadow-xs bg-white dark:bg-gray-800" />
                         <div>
                           <div className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{holding.symbol}</div>
                           <div className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[140px]">{holding.name}</div>

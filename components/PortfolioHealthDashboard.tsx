@@ -81,10 +81,10 @@ export default function PortfolioHealthDashboard({ holdings, totalValue }: Portf
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-sm">
+    <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-xs">
       <div className="flex flex-col md:flex-row gap-8">
         {/* Left Side: Score */}
-        <div className="flex-shrink-0 flex flex-col items-center justify-center md:border-r border-gray-100 dark:border-gray-700/50 md:pr-8">
+        <div className="shrink-0 flex flex-col items-center justify-center md:border-r border-gray-100 dark:border-gray-700/50 md:pr-8">
           <div className="relative w-32 h-32 mb-4">
             <svg className="w-full h-full transform -rotate-90">
               {/* Track */}

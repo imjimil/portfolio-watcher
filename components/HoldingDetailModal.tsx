@@ -19,7 +19,7 @@ export default function HoldingDetailModal({ isOpen, onClose, holding, portfolio
   const transactions = portfolio?.transactions.filter(t => t.symbol === holding.symbol) || [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-3 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-4">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -188,7 +188,7 @@ export default function HoldingDetailModal({ isOpen, onClose, holding, portfolio
                           </td>
                           <td className="px-3 py-2 text-xs">
                             <span className={cn(
-                              'px-2 py-1 rounded text-xs',
+                              'px-2 py-1 rounded-sm text-xs',
                               tx.type === 'buy' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
                               tx.type === 'sell' ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' :
                               'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'

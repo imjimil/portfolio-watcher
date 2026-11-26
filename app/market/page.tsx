@@ -344,7 +344,7 @@ export default function MarketPage() {
                 return (
                   <div
                     key={stat.symbol}
-                    className="flex-shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+                    className="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
                   >
                     <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{stat.label}</span>
                     <span className="text-sm font-semibold text-gray-900 dark:text-white tabular-nums">

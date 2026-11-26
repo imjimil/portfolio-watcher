@@ -155,7 +155,7 @@ export default function AllocationChart({ holdings }: AllocationChartProps) {
                 onTouchEnd={() => setActiveIndex(null)}
               >
                 <div
-                  className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: entry.isOthers ? '#9ca3af' : COLORS[index % COLORS.length] }}
                 />
                 <div className="min-w-0 flex-1">
@@ -230,7 +230,7 @@ export default function AllocationChart({ holdings }: AllocationChartProps) {
                 onMouseLeave={() => setActiveIndex(null)}
               >
                 <div
-                  className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: entry.isOthers ? '#9ca3af' : COLORS[index % COLORS.length] }}
                 />
                 <span className="text-xs font-medium text-gray-900 dark:text-white">

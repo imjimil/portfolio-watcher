@@ -144,7 +144,7 @@ export default function ActionToast({
     <div
       ref={toastRef}
       className={cn(
-        'fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:bottom-6 md:w-96 z-[100]',
+        'fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:bottom-6 md:w-96 z-100',
         'bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700',
         'transform transition-all duration-300 ease-out',
         swipeOffset !== 0 ? 'opacity-90' : 'opacity-100'
@@ -168,7 +168,7 @@ export default function ActionToast({
       {/* Content */}
       <div className="p-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className={cn('w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0', iconBg)}>
+          <div className={cn('w-10 h-10 rounded-full flex items-center justify-center shrink-0', iconBg)}>
             <Icon className={cn('h-5 w-5', iconColor)} />
           </div>
           <div className="min-w-0 flex-1">
@@ -181,7 +181,7 @@ export default function ActionToast({
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors flex-shrink-0"
+          className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors shrink-0"
         >
           <X className="h-4 w-4 text-gray-500 dark:text-gray-400" />
         </button>

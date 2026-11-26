@@ -18,9 +18,9 @@ export default function CTASection() {
   };
 
   return (
-    <section className="py-12 sm:py-16 lg:py-24 bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 relative overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-24 bg-linear-to-r from-blue-600 via-cyan-600 to-teal-600 relative overflow-hidden">
       {/* Animated background effects */}
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-600/90 via-cyan-600/90 to-teal-600/90"></div>
+      <div className="absolute inset-0 bg-linear-to-r from-blue-600/90 via-cyan-600/90 to-teal-600/90"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.1),transparent_50%)]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(255,255,255,0.1),transparent_50%)]"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -33,7 +33,7 @@ export default function CTASection() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 drop-shadow-lg">
             Ready to Take Control of Your Portfolio?
           </h2>
-          <p className="text-lg sm:text-xl text-blue-100 mb-6 sm:mb-8 lg:mb-10 drop-shadow">
+          <p className="text-lg sm:text-xl text-blue-100 mb-6 sm:mb-8 lg:mb-10 drop-shadow-sm">
             Join thousands of investors tracking their portfolios with confidence
           </p>
           <button

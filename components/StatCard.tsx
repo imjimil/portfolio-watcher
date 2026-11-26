@@ -47,7 +47,7 @@ export default function StatCard({
             <p className="text-[11px] sm:text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
               {title}
             </p>
-            <p className="mt-1 text-base sm:text-lg lg:text-xl font-bold text-gray-900 dark:text-white tabular-nums break-words">
+            <p className="mt-1 text-base sm:text-lg lg:text-xl font-bold text-gray-900 dark:text-white tabular-nums wrap-break-word">
               {formatValue()}
             </p>
             {(change !== undefined || changePercent !== undefined) && (
@@ -63,7 +63,7 @@ export default function StatCard({
           </div>
           {Icon && (
             <div className={cn(
-              'p-2 sm:p-2.5 rounded-xl flex-shrink-0',
+              'p-2 sm:p-2.5 rounded-xl shrink-0',
               isPositive 
                 ? 'bg-emerald-50 dark:bg-emerald-900/20' 
                 : change !== undefined || changePercent !== undefined
@@ -125,7 +125,7 @@ export default function StatCard({
         </div>
         {Icon && (
           <div className={cn(
-            'p-2 sm:p-2.5 lg:p-3 rounded-xl flex-shrink-0',
+            'p-2 sm:p-2.5 lg:p-3 rounded-xl shrink-0',
             isPositive 
               ? 'bg-emerald-50 dark:bg-emerald-900/20' 
               : change !== undefined || changePercent !== undefined

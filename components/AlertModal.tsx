@@ -146,7 +146,7 @@ export default function AlertModal({ isOpen, onClose, symbol, currentPrice, exis
               id="isActive"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="rounded"
+              className="rounded-sm"
             />
             <label htmlFor="isActive" className="text-sm">Active</label>
           </div>

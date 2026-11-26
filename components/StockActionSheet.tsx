@@ -115,7 +115,7 @@ export default function StockActionSheet({
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] transition-opacity"
+        className="fixed inset-0 bg-black/40 backdrop-blur-xs z-60 transition-opacity"
         onClick={onClose}
         onTouchStart={(e) => {
           // Only close if not dragging the sheet
@@ -129,7 +129,7 @@ export default function StockActionSheet({
       <div
         ref={sheetRef}
         className={cn(
-          'fixed z-[70] bg-white dark:bg-gray-900',
+          'fixed z-70 bg-white dark:bg-gray-900',
           // Mobile: bottom sheet
           'inset-x-0 bottom-0 rounded-t-3xl sm:rounded-2xl',
           // Desktop: centered

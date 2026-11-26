@@ -726,18 +726,18 @@ export default function WatchlistPage() {
     <div className="mb-4 md:mb-6">
       {/* Mobile: Horizontal scroll */}
       <div className="flex md:hidden gap-2 overflow-x-auto pb-2 -mx-3 px-3 scrollbar-hide">
-        <div className="flex-shrink-0 bg-white dark:bg-gray-800/50 rounded-xl px-4 py-3 min-w-[100px]">
+        <div className="shrink-0 bg-white dark:bg-gray-800/50 rounded-xl px-4 py-3 min-w-[100px]">
           <div className="text-[11px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Watching</div>
           <div className="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{stats.totalItems}</div>
         </div>
-        <div className="flex-shrink-0 bg-white dark:bg-gray-800/50 rounded-xl px-4 py-3 min-w-[100px]">
+        <div className="shrink-0 bg-white dark:bg-gray-800/50 rounded-xl px-4 py-3 min-w-[100px]">
           <div className="text-[11px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Avg Change</div>
           <div className={cn('text-xl font-bold mt-0.5', stats.avgChange >= 0 ? 'text-emerald-600' : 'text-red-500')}>
             {stats.avgChange >= 0 ? '+' : ''}{stats.avgChange.toFixed(2)}%
           </div>
         </div>
         {stats.topGainer && (
-          <div className="flex-shrink-0 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl px-4 py-3 min-w-[110px]">
+          <div className="shrink-0 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl px-4 py-3 min-w-[110px]">
             <div className="text-[11px] text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">Top Gainer</div>
             <div className="text-base font-bold text-gray-900 dark:text-white mt-0.5">{stats.topGainer.symbol}</div>
             <div className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
@@ -746,7 +746,7 @@ export default function WatchlistPage() {
           </div>
         )}
         {stats.topLoser && stats.topLoser.changePercent < 0 && (
-          <div className="flex-shrink-0 bg-red-50 dark:bg-red-900/20 rounded-xl px-4 py-3 min-w-[110px]">
+          <div className="shrink-0 bg-red-50 dark:bg-red-900/20 rounded-xl px-4 py-3 min-w-[110px]">
             <div className="text-[11px] text-red-500 dark:text-red-400 uppercase tracking-wide">Top Loser</div>
             <div className="text-base font-bold text-gray-900 dark:text-white mt-0.5">{stats.topLoser.symbol}</div>
             <div className="text-sm font-semibold text-red-500 dark:text-red-400">
@@ -856,7 +856,7 @@ export default function WatchlistPage() {
           className={cn(
             'bg-white dark:bg-gray-800/50 relative transition-all duration-150',
             // Mobile: clean list item style
-            'md:rounded-xl md:border md:border-gray-100 md:dark:border-gray-700/50 md:shadow-sm md:hover:shadow-md',
+            'md:rounded-xl md:border md:border-gray-100 md:dark:border-gray-700/50 md:shadow-xs md:hover:shadow-md',
             isSelected && 'bg-blue-50 dark:bg-blue-900/20',
             isComparing && 'bg-green-50 dark:bg-green-900/20'
           )}
@@ -902,7 +902,7 @@ export default function WatchlistPage() {
                   />
                 ) : (
                   <div className="h-full flex items-center justify-center">
-                    <div className="w-full h-[1px] bg-gray-200 dark:bg-gray-700" />
+                    <div className="w-full h-px bg-gray-200 dark:bg-gray-700" />
                   </div>
                 )}
               </div>
@@ -950,7 +950,7 @@ export default function WatchlistPage() {
           <div className="hidden md:block p-4">
             <div className="flex items-center gap-4">
               {selectedItems.size > 0 && (
-                <button onClick={() => toggleSelect(item.symbol)} className="flex-shrink-0">
+                <button onClick={() => toggleSelect(item.symbol)} className="shrink-0">
                   {isSelected ? (
                     <CheckSquare className="h-4 w-4 text-blue-600" />
                   ) : (
@@ -973,7 +973,7 @@ export default function WatchlistPage() {
                     )} />
                   )}
                   {isInPortfolio(item.symbol) && (
-                    <span className="text-[9px] font-medium bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded">
+                    <span className="text-[9px] font-medium bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-sm">
                       Owned
                     </span>
                   )}
@@ -992,7 +992,7 @@ export default function WatchlistPage() {
                   />
                 ) : (
                   <div className="h-full flex items-center justify-center">
-                    <div className="w-full h-[1px] bg-gray-200 dark:bg-gray-700" />
+                    <div className="w-full h-px bg-gray-200 dark:bg-gray-700" />
                   </div>
                 )}
               </div>
@@ -1157,7 +1157,7 @@ export default function WatchlistPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search stocks (e.g., AAPL, MSFT) - Type at least 2 characters"
-                  className="w-full px-4 py-2 border rounded-lg bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border rounded-lg bg-white dark:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                   autoFocus
                 />
                 {loading && (

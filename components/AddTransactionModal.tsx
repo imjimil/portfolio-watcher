@@ -166,7 +166,7 @@ export default function AddTransactionModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/60 backdrop-blur-xs"
         onClick={onClose}
       />
       
@@ -210,7 +210,7 @@ export default function AddTransactionModal({
               <select
                 value={selectedPortfolioId}
                 onChange={(e) => setSelectedPortfolioId(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               >
                 {portfolios.map((portfolio) => (
@@ -236,7 +236,7 @@ export default function AddTransactionModal({
                   }
                 }}
                 placeholder="AAPL"
-                className="flex-1 px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="flex-1 px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
               <button
@@ -255,7 +255,7 @@ export default function AddTransactionModal({
             <select
               value={type}
               onChange={(e) => setType(e.target.value as 'buy' | 'sell' | 'dividend')}
-              className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="buy">Buy</option>
               <option value="sell">Sell</option>
@@ -272,7 +272,7 @@ export default function AddTransactionModal({
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
                 placeholder="10"
-                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent tabular-nums"
+                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent tabular-nums"
                 required
               />
             </div>
@@ -285,7 +285,7 @@ export default function AddTransactionModal({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="150.00"
-                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent tabular-nums"
+                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent tabular-nums"
                 required
               />
             </div>
@@ -298,7 +298,7 @@ export default function AddTransactionModal({
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
             </div>
@@ -311,7 +311,7 @@ export default function AddTransactionModal({
                 value={fees}
                 onChange={(e) => setFees(e.target.value)}
                 placeholder="0.00"
-                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent tabular-nums"
+                className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent tabular-nums"
               />
             </div>
           </div>
@@ -323,7 +323,7 @@ export default function AddTransactionModal({
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Optional notes..."
               rows={2}
-              className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+              className="w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
             />
           </div>
 
@@ -343,7 +343,7 @@ export default function AddTransactionModal({
             form="transaction-form"
             className="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-1.5 sm:gap-2"
             >
-            <PlusCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0" />
+            <PlusCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
             <span>{isEditing ? 'Save' : 'Add'}</span>
             </button>
           </div>

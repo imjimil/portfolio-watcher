@@ -313,7 +313,7 @@ export default function HoldingsPage() {
               {loading ? (
                 <div className="animate-pulse">
                   <div className="h-7 w-40 bg-gray-200 dark:bg-gray-700 rounded-lg"></div>
-                  <div className="h-4 w-32 bg-gray-200 dark:bg-gray-700 rounded mt-2"></div>
+                  <div className="h-4 w-32 bg-gray-200 dark:bg-gray-700 rounded-sm mt-2"></div>
                 </div>
               ) : (
                 <>

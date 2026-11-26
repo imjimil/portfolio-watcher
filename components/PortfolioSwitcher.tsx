@@ -50,7 +50,7 @@ export default function PortfolioSwitcher({
           {activePortfolio?.name || 'My Portfolio'}
         </span>
         <ChevronDown className={cn(
-          'h-5 w-5 text-gray-400 transition-transform flex-shrink-0',
+          'h-5 w-5 text-gray-400 transition-transform shrink-0',
           isOpen && 'rotate-180'
         )} />
       </button>
@@ -113,7 +113,7 @@ export default function PortfolioSwitcher({
                       {portfolio.name}
                     </span>
                             {isActive && (
-                              <Check className="h-4 w-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                              <Check className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
                     )}
                   </div>
                           <div className="flex items-center gap-3 mt-1">
@@ -130,7 +130,7 @@ export default function PortfolioSwitcher({
                     </span>
                           </div>
                         </div>
-                        <div className="text-right text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 ml-4">
+                        <div className="text-right text-xs text-gray-500 dark:text-gray-400 shrink-0 ml-4">
                           {portfolio.transactions?.length || 0} trades
                         </div>
                   </div>

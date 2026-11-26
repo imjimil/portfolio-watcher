@@ -213,7 +213,7 @@ export default function DeleteToast({
     <div
       ref={toastRef}
       className={cn(
-        'fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:bottom-6 md:w-96 z-[100]',
+        'fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:bottom-6 md:w-96 z-100',
         'bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700',
         'transform transition-all duration-300 ease-out',
         swipeOffset !== 0 ? 'opacity-90' : 'opacity-100'
@@ -237,7 +237,7 @@ export default function DeleteToast({
       {/* Content */}
       <div className="p-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center shrink-0">
             <Undo2 className="h-5 w-5 text-green-600 dark:text-green-400" />
           </div>
           <div className="min-w-0 flex-1">
@@ -251,7 +251,7 @@ export default function DeleteToast({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleUndo}
             className="px-3 py-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"

@@ -28,7 +28,7 @@ export default function DeleteTransactionModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/60 backdrop-blur-xs"
         onClick={onClose}
       />
       
@@ -124,7 +124,7 @@ export default function DeleteTransactionModal({
             onClick={handleConfirm}
             className="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-red-600 rounded-xl hover:bg-red-700 transition-colors flex items-center justify-center gap-1.5 sm:gap-2"
           >
-            <Trash2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0" />
+            <Trash2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
             <span>Delete</span>
           </button>
         </div>

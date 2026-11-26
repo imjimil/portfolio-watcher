@@ -688,7 +688,7 @@ export default function TransactionsPage() {
                 {statistics.totalTransactions} transactions • {statistics.buyCount} buys, {statistics.sellCount} sells
               </p>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {activePortfolio && activePortfolio.transactions.length > 0 && (
                 <button
                   onClick={() => {
@@ -731,7 +731,7 @@ export default function TransactionsPage() {
                     {formatCurrency(statistics.totalSpent)}
                   </p>
                 </div>
-                <div className="p-2 sm:p-2.5 rounded-xl bg-red-50 dark:bg-red-900/20 flex-shrink-0">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-red-50 dark:bg-red-900/20 shrink-0">
                   <TrendingDown className="h-4 w-4 sm:h-5 sm:w-5 text-red-500 dark:text-red-400" />
                 </div>
               </div>
@@ -746,7 +746,7 @@ export default function TransactionsPage() {
                     {formatCurrency(statistics.totalReceived)}
                   </p>
                 </div>
-                <div className="p-2 sm:p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex-shrink-0">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 shrink-0">
                   <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
               </div>
@@ -761,7 +761,7 @@ export default function TransactionsPage() {
                     {formatCurrency(statistics.costBasis)}
                   </p>
                 </div>
-                <div className="p-2 sm:p-2.5 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex-shrink-0">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-blue-50 dark:bg-blue-900/20 shrink-0">
                   <DollarSign className="h-4 w-4 sm:h-5 sm:w-5 text-blue-600 dark:text-blue-400" />
                 </div>
               </div>
@@ -776,7 +776,7 @@ export default function TransactionsPage() {
                     {statistics.totalTransactions}
                   </p>
                 </div>
-                <div className="p-2 sm:p-2.5 rounded-xl bg-purple-50 dark:bg-purple-900/20 flex-shrink-0">
+                <div className="p-2 sm:p-2.5 rounded-xl bg-purple-50 dark:bg-purple-900/20 shrink-0">
                   <Activity className="h-4 w-4 sm:h-5 sm:w-5 text-purple-600 dark:text-purple-400" />
                 </div>
               </div>
@@ -798,7 +798,7 @@ export default function TransactionsPage() {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-10 pr-4 py-3 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-3 text-sm border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800/50 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
 
@@ -829,7 +829,7 @@ export default function TransactionsPage() {
               ))}
 
               {/* Divider */}
-              <div className="w-px h-5 bg-gray-200 dark:bg-gray-700 flex-shrink-0" />
+              <div className="w-px h-5 bg-gray-200 dark:bg-gray-700 shrink-0" />
 
               {/* Sort Pills */}
               {(['date', 'symbol', 'amount'] as SortField[]).map((field) => (

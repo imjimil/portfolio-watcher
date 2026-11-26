@@ -368,8 +368,8 @@ export default function ProfilePage() {
         <main className="container mx-auto px-4 pt-2 pb-20 sm:pt-6 md:pb-6 max-w-6xl">
           {/* Header Skeleton */}
           <div className="mb-6 sm:mb-8 animate-pulse">
-            <div className="h-9 w-64 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
-            <div className="h-5 w-96 bg-gray-200 dark:bg-gray-700 rounded"></div>
+            <div className="h-9 w-64 bg-gray-200 dark:bg-gray-700 rounded-sm mb-2"></div>
+            <div className="h-5 w-96 bg-gray-200 dark:bg-gray-700 rounded-sm"></div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -419,7 +419,7 @@ export default function ProfilePage() {
                 <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                   Profile
                 </p>
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-linear-to-br from-blue-500 to-purple-600 flex items-center justify-center">
                   <User className="h-6 w-6 text-white" />
                 </div>
               </div>
@@ -486,11 +486,11 @@ export default function ProfilePage() {
                     <Mail className="h-4 w-4 text-gray-400" />
                     <span>{user?.email}</span>
                     {user?.email_confirmed_at ? (
-                      <span className="ml-2 px-2 py-0.5 text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded">
+                      <span className="ml-2 px-2 py-0.5 text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-sm">
                         Verified
                       </span>
                     ) : (
-                      <span className="ml-2 px-2 py-0.5 text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded">
+                      <span className="ml-2 px-2 py-0.5 text-xs bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-sm">
                         Unverified
                       </span>
                     )}
@@ -626,7 +626,7 @@ export default function ProfilePage() {
                                 {portfolio.name}
                               </h3>
                               {activePortfolioId === portfolio.id && (
-                                <span className="px-2 py-0.5 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded">
+                                <span className="px-2 py-0.5 text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-sm">
                                   Active
                                 </span>
                               )}

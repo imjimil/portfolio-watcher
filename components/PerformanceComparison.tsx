@@ -145,7 +145,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
 
   if (loading || !performanceData) {
     return (
-      <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-sm">
+      <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-xs">
         <div className="flex items-center justify-center h-40">
           <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
         </div>
@@ -168,7 +168,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-sm">
+    <div className="bg-white dark:bg-gray-800/40 backdrop-blur-xl rounded-3xl border border-gray-100/50 dark:border-gray-700/50 p-6 mb-6 shadow-xs">
       {/* Header with Period Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-2">
@@ -185,7 +185,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
               className={cn(
                 'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all duration-200',
                 period === p
-                  ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm ring-1 ring-black/5 dark:ring-white/10'
+                  ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-xs ring-1 ring-black/5 dark:ring-white/10'
                   : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200/50 dark:hover:bg-gray-700/50'
               )}
             >
@@ -198,7 +198,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
       {/* Main Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         {/* Portfolio Card */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-5 text-white shadow-lg shadow-blue-500/20">
+        <div className="relative overflow-hidden bg-linear-to-br from-blue-500 to-indigo-600 rounded-2xl p-5 text-white shadow-lg shadow-blue-500/20">
           <div className="absolute top-0 right-0 p-4 opacity-10">
             <TrendingUp className="h-24 w-24" />
           </div>
@@ -215,7 +215,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
         <div className="border border-gray-100 dark:border-gray-700 rounded-2xl p-5 bg-gray-50/50 dark:bg-gray-800/50">
           <div className="flex items-center justify-between mb-4">
             <p className="text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase tracking-wider">S&P 500</p>
-            <div className={cn("px-2 py-0.5 rounded text-[10px] font-bold", sp500Return >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400')}>
+            <div className={cn("px-2 py-0.5 rounded-sm text-[10px] font-bold", sp500Return >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400')}>
               {sp500Return >= 0 ? 'bullish' : 'bearish'}
             </div>
           </div>
@@ -223,7 +223,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
             {sp500Return >= 0 ? '+' : ''}{formatPercent(sp500Return)}
           </div>
           <div className="flex items-center gap-2">
-            <span className={cn("text-xs font-medium px-1.5 py-0.5 rounded", vsSP500 >= 0 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400")}>
+            <span className={cn("text-xs font-medium px-1.5 py-0.5 rounded-sm", vsSP500 >= 0 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400")}>
               {vsSP500 >= 0 ? 'Beating by' : 'Trailing by'} {formatPercent(Math.abs(vsSP500))}
             </span>
           </div>
@@ -233,7 +233,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
         <div className="border border-gray-100 dark:border-gray-700 rounded-2xl p-5 bg-gray-50/50 dark:bg-gray-800/50">
           <div className="flex items-center justify-between mb-4">
             <p className="text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase tracking-wider">NASDAQ</p>
-            <div className={cn("px-2 py-0.5 rounded text-[10px] font-bold", nasdaqReturn >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400')}>
+            <div className={cn("px-2 py-0.5 rounded-sm text-[10px] font-bold", nasdaqReturn >= 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400')}>
               {nasdaqReturn >= 0 ? 'bullish' : 'bearish'}
             </div>
           </div>
@@ -241,7 +241,7 @@ export default function PerformanceComparison({ portfolio, holdings }: Performan
             {nasdaqReturn >= 0 ? '+' : ''}{formatPercent(nasdaqReturn)}
           </div>
           <div className="flex items-center gap-2">
-            <span className={cn("text-xs font-medium px-1.5 py-0.5 rounded", vsNasdaq >= 0 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400")}>
+            <span className={cn("text-xs font-medium px-1.5 py-0.5 rounded-sm", vsNasdaq >= 0 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400")}>
               {vsNasdaq >= 0 ? 'Beating by' : 'Trailing by'} {formatPercent(Math.abs(vsNasdaq))}
             </span>
           </div>

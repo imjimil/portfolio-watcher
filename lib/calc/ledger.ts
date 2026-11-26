@@ -18,11 +18,41 @@ export interface PositionState {
   fxMissing: boolean;
 }
 
+const SAME_DAY_ORDER = { buy: 0, dividend: 1, sell: 2 } as const;
+
+/** Chronological; on the same date buys come before sells so a same-day round trip never sells from zero. */
 export function sortTransactions(txs: Transaction[]): Transaction[] {
   return txs
     .map((t, i) => ({ t, i }))
-    .sort((a, b) => parseLocalDate(a.t.date).getTime() - parseLocalDate(b.t.date).getTime() || a.i - b.i)
+    .sort(
+      (a, b) =>
+        parseLocalDate(a.t.date).getTime() - parseLocalDate(b.t.date).getTime() ||
+        SAME_DAY_ORDER[a.t.type] - SAME_DAY_ORDER[b.t.type] ||
+        a.i - b.i,
+    )
     .map((x) => x.t);
+}
+
+/**
+ * Replays one symbol's history with a draft added (or replacing `editingId`) and reports the first sell that would
+ * need more shares than are held at that point. Catches backdated sells and edits that undercut later sales.
+ */
+export function wouldGoNegative(
+  txs: Transaction[],
+  draft: Pick<Transaction, 'symbol' | 'type' | 'quantity' | 'date'>,
+  editingId?: string,
+): { date: string; available: number } | null {
+  const mine = txs.filter((t) => t.symbol === draft.symbol && t.id !== editingId);
+  const all = sortTransactions([...mine, { ...draft, id: '__draft__', portfolioId: '', price: 0 }]);
+  let qty = 0;
+  for (const t of all) {
+    if (t.type === 'buy') qty += t.quantity;
+    else if (t.type === 'sell') {
+      if (t.quantity > qty + 1e-9) return { date: t.date, available: Math.max(0, qty) };
+      qty -= t.quantity;
+    }
+  }
+  return null;
 }
 
 export function emptyPosition(symbol: string, currency: Currency): PositionState {

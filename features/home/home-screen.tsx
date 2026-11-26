@@ -99,6 +99,18 @@ export function HomeScreen() {
     );
   }
 
+  if (status === 'error') {
+    return (
+      <div className="pt-4 md:pt-10">
+        <EmptyState
+          title="Couldn’t load your prices"
+          body="The price service didn’t answer. Your transactions are safe. Try again in a moment."
+          actions={<Button variant="primary" onClick={view.refetch}>Try again</Button>}
+        />
+      </div>
+    );
+  }
+
   const ready = status === 'ready' && summary && base;
   const movers = [...holdings].filter((h) => h.priced).sort((a, b) => Math.abs(b.dayChangePct) - Math.abs(a.dayChangePct)).slice(0, 3);
   const recent = [...view.transactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
@@ -125,7 +137,7 @@ export function HomeScreen() {
             const c = periodChange(points, i);
             return { amount: c.gain, pct: c.pct };
           }}
-          footnote={view.lastUpdated ? <UpdatedButton at={view.lastUpdated} onRefresh={view.refetch} busy={view.isFetching} /> : null}
+          footnote={view.lastUpdated ? <UpdatedButton at={view.lastUpdated} onRefresh={view.refetch} busy={view.isFetching} asOf={view.asOf} marketOpen={view.marketOpen} /> : null}
         />
         {ready && (summary.unpricedCount > 0 || summary.fxFallback) && (
           <p className="type-meta mt-3 text-ink-3">

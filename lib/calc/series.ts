@@ -24,8 +24,10 @@ export function buildSeries(
   from: number,
   to: number,
 ): SeriesPoint[] {
-  if (txs.length === 0) return [];
-  const sorted = sortTransactions(txs);
+  // A holding with no prices at all can't be valued, so its flows are left out too (otherwise a buy reads as a loss).
+  const priced = txs.filter((t) => (prices[t.symbol]?.length ?? 0) > 0);
+  if (priced.length === 0) return [];
+  const sorted = sortTransactions(priced);
   const stamps = new Set<number>([from]);
   for (const pts of Object.values(prices)) for (const p of pts) if (p.t >= from && p.t <= to) stamps.add(p.t);
   const times = [...stamps].sort((a, b) => a - b);
@@ -62,6 +64,18 @@ export function buildSeries(
     out.push({ t, value, flow, inflow });
   }
   return out;
+}
+
+/**
+ * For the 1D chart: start the line at yesterday's close when the points are today's intraday ticks. When the market
+ * is closed the history is already the last two daily closes, which carry their own starting point.
+ */
+export function withPreviousClose(points: { t: number; v: number }[], previousClose: number) {
+  if (points.length === 0) return points;
+  const first = new Date(points[0].t);
+  const last = new Date(points[points.length - 1].t);
+  const sameDay = first.toDateString() === last.toDateString();
+  return sameDay ? [{ t: points[0].t - 1, v: previousClose }, ...points] : points;
 }
 
 /** Gain from the first point to `atIndex` (default: last), net of money added or taken out. */

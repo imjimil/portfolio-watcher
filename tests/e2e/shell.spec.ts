@@ -22,6 +22,7 @@ test('primary navigation reaches every destination', async ({ page, isMobile }) 
 });
 
 test('search opens from the keyboard or the search button', async ({ page, isMobile }) => {
+  await page.waitForLoadState('networkidle');
   if (isMobile) await page.getByRole('button', { name: 'Search' }).first().click();
   else await page.keyboard.press('ControlOrMeta+k');
   await expect(page.getByPlaceholder('Search by name or ticker')).toBeVisible();

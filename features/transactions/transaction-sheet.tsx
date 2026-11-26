@@ -14,10 +14,11 @@ import { Select } from '@/components/ui/select';
 import { ResponsiveSheet } from '@/components/ui/sheet';
 import { toast } from '@/components/ui/toast';
 import { valueAt } from '@/lib/calc/fx';
+import { wouldGoNegative } from '@/lib/calc/ledger';
 import { endOfDay } from '@/lib/calc/fx';
 import { currencyForSymbol, displayTicker } from '@/lib/currency';
 import { useData } from '@/lib/data/context';
-import { parseLocalDate, toISODate } from '@/lib/format';
+import { formatDateShort, parseLocalDate, toISODate } from '@/lib/format';
 import { qk } from '@/lib/query/keys';
 import { useAddTransactions, useCreatePortfolio, useDeleteTransactions, usePortfolios, useTransactions, useUpdateTransaction } from '@/lib/query/hooks';
 import { useScope } from '@/lib/scope';
@@ -124,7 +125,18 @@ function TransactionForm({ req: transaction, open }: { req: TransactionRequest; 
   const multiple = (portfolios.data?.length ?? 0) > 1;
 
   const submit = async () => {
-    const e = validateTransaction(draft, held, todayISO());
+    const e = validateTransaction(draft, Number.POSITIVE_INFINITY, todayISO());
+    if (!e.quantity && draft.type !== 'dividend' && draft.quantity > 0) {
+      const portfolioTx = (allTx.data ?? []).filter((t) => t.portfolioId === portfolioId);
+      const clash = wouldGoNegative(portfolioTx, draft, editing?.id);
+      if (clash) {
+        const t = displayTicker(symbol).ticker;
+        e.quantity =
+          clash.date === date && draft.type === 'sell'
+            ? `You hold ${clash.available} shares of ${t} on that date, so you can sell up to ${clash.available}.`
+            : `That leaves too few ${t} shares for your sale on ${formatDateShort(clash.date)}.`;
+      }
+    }
     setErrors(e);
     if (Object.keys(e).length) {
       // Move focus to the first field that needs attention once the errors render.

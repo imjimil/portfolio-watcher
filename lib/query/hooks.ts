@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { toast } from 'sonner';
 import { rate, type FxTable } from '@/lib/calc/fx';
 import { computePortfolio } from '@/lib/calc/holdings';
-import { buildSeries, type SeriesPoint } from '@/lib/calc/series';
+import { buildSeries, withPreviousClose, type SeriesPoint } from '@/lib/calc/series';
 import { currencyForSymbol, defaultBaseCurrency } from '@/lib/currency';
 import { useData } from '@/lib/data/context';
 import { parseLocalDate } from '@/lib/format';
@@ -121,7 +121,7 @@ export function useFx(currencies: Currency[], base: Currency | null, since?: num
     if (from.length === 0) return { base, current: {}, daily: {} };
     return q.data ? { base, ...q.data } : null;
   }, [base, from.length, q.data]);
-  return { data: table, isLoading: !!base && from.length > 0 && q.isLoading };
+  return { data: table, isLoading: !!base && from.length > 0 && q.isLoading, isError: q.isError && !q.data, refetch: q.refetch };
 }
 
 /* ---------- derived portfolio views ---------- */
@@ -157,7 +157,7 @@ export function usePortfolioView() {
   const marketOpen = list.some((q) => q.marketState === 'open');
 
   let status: ViewStatus = 'loading';
-  if (portfolios.isError || (quotes.isError && !quotes.data)) status = 'error';
+  if (portfolios.isError || (quotes.isError && !quotes.data) || fx.isError) status = 'error';
   else if (!txLoading && txs && txs.length === 0) status = 'empty';
   else if (computed && base) status = 'ready';
 
@@ -173,7 +173,10 @@ export function usePortfolioView() {
     marketOpen,
     lastUpdated: quotes.dataUpdatedAt,
     isFetching: quotes.isFetching,
-    refetch: () => quotes.refetch(),
+    refetch: () => {
+      void quotes.refetch();
+      void fx.refetch?.();
+    },
     transactions: txs ?? [],
   };
 }
@@ -223,12 +226,13 @@ export function usePortfolioSeries(range: Range) {
     }
     let from = rangeStart(range, now, since);
     if (range === '1d') {
-      // Start one tick before the session with every holding at its previous close.
-      from = (Number.isFinite(earliest) ? earliest : now) - 1;
+      // Intraday: start at each holding's previous close. Closed market: history is already the last two closes.
       for (const s of symbols) {
         const q = view.quotes[s];
-        if (q) prices[s] = [{ t: from, v: q.previousClose }, ...prices[s]];
+        if (q) prices[s] = withPreviousClose(hist.data[s] ?? [], q.previousClose).concat(prices[s].slice((hist.data[s] ?? []).length));
       }
+      const firsts = symbols.map((s) => prices[s]?.[0]?.t).filter((t): t is number => t !== undefined);
+      from = firsts.length ? Math.min(...firsts) : now - 1;
     } else if (range === '1w') {
       from = Number.isFinite(earliest) ? earliest : now - 7 * DAY;
     }

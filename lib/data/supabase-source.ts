@@ -133,10 +133,24 @@ export function createSupabaseSource(injected?: SupabaseClient): DataSource {
 
     async listTransactions() {
       const u = await user();
-      const rows = check(
-        await (await db()).from('transactions').select('*, portfolios!inner(user_id)').eq('portfolios.user_id', u.id).order('date').order('created_at'),
-      );
-      return (rows ?? []).map(toTransaction);
+      // Supabase returns at most 1,000 rows per request, so page until a short page comes back.
+      const PAGE = 1000;
+      const out: Transaction[] = [];
+      for (let from = 0; ; from += PAGE) {
+        const rows = check(
+          await (await db())
+            .from('transactions')
+            .select('*, portfolios!inner(user_id)')
+            .eq('portfolios.user_id', u.id)
+            .order('date')
+            .order('created_at')
+            .order('id')
+            .range(from, from + PAGE - 1),
+        );
+        out.push(...(rows ?? []).map(toTransaction));
+        if (!rows || rows.length < PAGE) break;
+      }
+      return out;
     },
 
     async addTransactions(txs) {

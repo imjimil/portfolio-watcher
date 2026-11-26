@@ -21,6 +21,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/toast';
 import { describeAlert } from '@/lib/alerts';
 import { computePortfolio } from '@/lib/calc/holdings';
+import { withPreviousClose } from '@/lib/calc/series';
 import { currencyForSymbol, displayTicker } from '@/lib/currency';
 import { formatCompact, formatDateShort, formatMoney, formatNumber, formatPercent, formatQuantity } from '@/lib/format';
 import { useAlertMutations, useAlerts, useHistories, usePortfolioView, useQuotes, useWatchlist, useWatchlistMutations } from '@/lib/query/hooks';
@@ -47,7 +48,7 @@ export function StockScreen({ symbol }: { symbol: string }) {
   const quotes = useQuotes([symbol]);
   const q = quotes.data?.quotes[symbol];
   const intraday = quotes.data?.intraday[symbol];
-  const hist = useHistories(range === '1d' ? [] : [symbol], range);
+  const hist = useHistories([symbol], range);
   const view = usePortfolioView();
   const watch = useWatchlist();
   const alerts = useAlerts();
@@ -71,9 +72,9 @@ export function StockScreen({ symbol }: { symbol: string }) {
   const points = useMemo<PricePoint[]>(() => {
     if (!q) return [];
     if (range === '1d') {
-      const pts = intraday ?? [];
-      const start = (pts[0]?.t ?? quotes.dataUpdatedAt) - 1;
-      return [{ t: start, v: q.previousClose }, ...pts];
+      // Prefer the quote's intraday ticks; when the market is closed fall back to the last two daily closes.
+      const pts = intraday && intraday.length > 1 ? intraday : hist.data[symbol] ?? [];
+      return withPreviousClose(pts, q.previousClose);
     }
     const pts = [...(hist.data[symbol] ?? [])];
     if (pts.length && pts[pts.length - 1].t < quotes.dataUpdatedAt - 60_000) pts.push({ t: quotes.dataUpdatedAt, v: q.price });
@@ -169,7 +170,7 @@ export function StockScreen({ symbol }: { symbol: string }) {
                 range={range}
                 onRangeChange={setRange}
                 points={points}
-                chartLoading={!q || (range !== '1d' && hist.isLoading)}
+                chartLoading={!q || hist.isLoading}
                 baseline={points[0]?.v}
                 deltaAt={change}
                 chartHeight={220}

@@ -23,7 +23,7 @@ test('selling more than you hold is blocked with a clear reason', async ({ page 
   await page.getByRole('button', { name: 'Sell', exact: true }).filter({ visible: true }).first().click();
   await page.getByLabel('Shares').fill('5000');
   await page.getByRole('button', { name: 'Add sell' }).click();
-  await expect(page.getByText(/You hold 80 shares of SOFI, so you can sell up to 80\./)).toBeVisible();
+  await expect(page.getByText(/You hold 80 shares of SOFI on that date, so you can sell up to 80\./)).toBeVisible();
 });
 
 test('edit a transaction from Activity', async ({ page, isMobile }) => {

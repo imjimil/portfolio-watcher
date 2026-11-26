@@ -28,12 +28,15 @@ export function summarySentence({ summary, holdings, marketOpen, lastClose, empt
   if (stale) return `Prices are from ${formatTime(stale.asOf)}. We'll refresh when the market opens.`;
 
   const { dayChange, dayChangePct, base } = summary;
-  if (Math.abs(dayChangePct) < 0.1) return 'A quiet day. Your portfolio moved less than 0.1%.';
-
+  const quiet = Math.abs(dayChangePct) < 0.1;
   const dir = dayChange >= 0 ? 'up' : 'down';
   if (!marketOpen) {
-    return `Markets are closed. You finished ${lastClose?.weekday ?? 'the last session'} ${dir} ${formatPercent(Math.abs(dayChangePct))}.`;
+    const day = lastClose?.weekday ?? 'The last session';
+    return quiet
+      ? `Markets are closed. ${day} was a quiet day for your portfolio.`
+      : `Markets are closed. You finished ${lastClose?.weekday ?? 'the last session'} ${dir} ${formatPercent(Math.abs(dayChangePct))}.`;
   }
+  if (quiet) return 'A quiet day. Your portfolio moved less than 0.1%.';
 
   const money = formatMoney(Math.abs(dayChange), base);
   const Dir = dir === 'up' ? 'Up' : 'Down';

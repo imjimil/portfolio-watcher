@@ -133,6 +133,19 @@ export function HoldingsScreen() {
     );
   }
 
+  if (status === 'error') {
+    return (
+      <>
+        {header}
+        <EmptyState
+          title="Couldn’t load your prices"
+          body="The price service didn’t answer. Your transactions are safe. Try again in a moment."
+          actions={<Button variant="primary" onClick={view.refetch}>Try again</Button>}
+        />
+      </>
+    );
+  }
+
   const ready = status === 'ready' && summary && base;
   const top = sorted.filter((h) => h.priced).sort((a, b) => b.weight - a.weight);
   const top3 = top.slice(0, 3).reduce((s, h) => s + h.weight, 0);
@@ -177,6 +190,11 @@ export function HoldingsScreen() {
         </dl>
       ) : (
         <Skeleton className="h-28 w-full rounded-group" />
+      )}
+      {ready && summary.unpricedCount > 0 && (
+        <p className="type-meta mt-3 text-ink-3">
+          {summary.unpricedCount} {summary.unpricedCount === 1 ? 'holding has' : 'holdings have'} no current price and {summary.unpricedCount === 1 ? 'isn’t' : 'aren’t'} counted in these totals.
+        </p>
       )}
 
       <div className="grid gap-x-10 lg:grid-cols-2">

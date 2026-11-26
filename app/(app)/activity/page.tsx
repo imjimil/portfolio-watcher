@@ -1,7 +1,7 @@
-import { PageHeader } from '@/components/shell/page-header';
+import { ActivityScreen } from '@/features/activity/activity-screen';
 
 export const metadata = { title: 'Activity' };
 
 export default function Page() {
-  return <PageHeader title="Activity" />;
+  return <ActivityScreen />;
 }

@@ -10,6 +10,10 @@
   --color-surface: oklch(0.993 0.003 130);
   --color-surface-2: oklch(0.948 0.008 130);
   --color-rail: oklch(0.957 0.008 132);
+  /* Landing hero field (Committed colour strategy, marketing only) */
+  --color-field: oklch(0.34 0.1 262);
+  --color-on-field: oklch(0.975 0.008 130);
+  --color-on-field-2: oklch(0.86 0.03 255);
   --color-line: oklch(0.905 0.008 140);
   --color-ink: oklch(0.25 0.02 165);
   --color-ink-2: oklch(0.45 0.016 165);
@@ -69,6 +73,9 @@
   --color-surface: oklch(0.237 0.013 168);
   --color-surface-2: oklch(0.275 0.013 168);
   --color-rail: oklch(0.215 0.012 168);
+  --color-field: oklch(0.28 0.075 262);
+  --color-on-field: oklch(0.96 0.008 130);
+  --color-on-field-2: oklch(0.82 0.03 255);
   --color-line: oklch(0.31 0.012 165);
   --color-ink: oklch(0.94 0.008 140);
   --color-ink-2: oklch(0.77 0.012 150);
@@ -263,4 +270,21 @@
   ::view-transition-group(.morph) {
     animation-duration: 0s;
   }
+}
+
+/* Landing: one orchestrated reveal (spec §6.3). Content is visible by default; motion only adds. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal > * {
+    animation: rise 520ms var(--ease-out) both;
+  }
+  .reveal > *:nth-child(2) { animation-delay: 60ms; }
+  .reveal > *:nth-child(3) { animation-delay: 120ms; }
+  .reveal > *:nth-child(4) { animation-delay: 180ms; }
+  .reveal > *:nth-child(5) { animation-delay: 240ms; }
 }

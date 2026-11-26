@@ -1,7 +1,7 @@
-import { PageHeader } from '@/components/shell/page-header';
+import { WatchlistScreen } from '@/features/watchlist/watchlist-screen';
 
 export const metadata = { title: 'Watchlist' };
 
 export default function Page() {
-  return <PageHeader title="Watchlist" />;
+  return <WatchlistScreen />;
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { Suspense } from 'react';
 import { Banner } from '@/components/ui/banner';
 import { useData } from '@/lib/data/context';
 import { AddSheet } from './add-sheet';
@@ -33,13 +32,9 @@ export function AppShell({ children, sheets }: { children: React.ReactNode; shee
   return (
     <ShellProvider>
       <div className="flex min-h-dvh">
-        <Suspense>
-          <Rail />
-        </Suspense>
+        <Rail />
         <div className="min-w-0 flex-1">
-          <Suspense>
-            <TopBar />
-          </Suspense>
+          <TopBar />
           <main className="mx-auto w-full max-w-[1180px] px-5 pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pb-16 lg:px-10">
             <div className="pt-2 md:pt-6">
               <DemoNotice />
@@ -48,12 +43,10 @@ export function AppShell({ children, sheets }: { children: React.ReactNode; shee
           </main>
         </div>
       </div>
-      <Suspense>
-        <TabBar />
-        <SearchPalette />
-        <AddSheet />
-        {sheets}
-      </Suspense>
+      <TabBar />
+      <SearchPalette />
+      <AddSheet />
+      {sheets}
     </ShellProvider>
   );
 }

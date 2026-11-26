@@ -1,6 +1,13 @@
-import { PageHeader } from '@/components/shell/page-header';
+import type { Metadata } from 'next';
+import { StockScreen } from '@/features/stock/stock-screen';
+import { displayTicker } from '@/lib/currency';
+
+export async function generateMetadata({ params }: { params: Promise<{ symbol: string }> }): Promise<Metadata> {
+  const { symbol } = await params;
+  return { title: displayTicker(decodeURIComponent(symbol)).ticker };
+}
 
 export default async function Page({ params }: { params: Promise<{ symbol: string }> }) {
   const { symbol } = await params;
-  return <PageHeader title={decodeURIComponent(symbol)} back={{ href: '/holdings', label: 'Holdings' }} />;
+  return <StockScreen symbol={decodeURIComponent(symbol).toUpperCase()} />;
 }

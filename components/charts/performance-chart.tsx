@@ -198,7 +198,8 @@ export function PerformanceChart({ points, baseline, markers = [], onScrub, heig
         </svg>
       )}
       {describe && (
-        <table className="sr-only">
+        <div className="sr-only">
+        <table>
           <caption>{ariaLabel}</caption>
           <tbody>
             {sample.map((p) => {
@@ -212,6 +213,7 @@ export function PerformanceChart({ points, baseline, markers = [], onScrub, heig
             })}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

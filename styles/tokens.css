@@ -211,3 +211,56 @@
     opacity: 0;
   }
 }
+
+/* Route transitions (spec §6.3): hierarchical push/pop slides 24px with a fade; lateral tabs are instant. */
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-slide {
+  from {
+    transform: translateX(var(--slide-offset));
+  }
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -24px;
+  animation:
+    120ms var(--ease-out) both vt-fade reverse,
+    260ms var(--ease-out) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 24px;
+  animation:
+    200ms var(--ease-out) 60ms both vt-fade,
+    260ms var(--ease-out) both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 24px;
+  animation:
+    120ms var(--ease-out) both vt-fade reverse,
+    260ms var(--ease-out) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -24px;
+  animation:
+    200ms var(--ease-out) 60ms both vt-fade,
+    260ms var(--ease-out) both vt-slide;
+}
+::view-transition-group(.morph) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-in-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation: 150ms ease both vt-fade reverse;
+  }
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    animation: 150ms ease both vt-fade;
+  }
+  ::view-transition-group(.morph) {
+    animation-duration: 0s;
+  }
+}

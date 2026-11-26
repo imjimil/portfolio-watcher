@@ -9,6 +9,7 @@ import { LedgerLine, useRememberedRange } from '@/components/finance/ledger-line
 import { Delta } from '@/components/finance/money';
 import { TransactionRow } from '@/components/finance/transaction-row';
 import { UpdatedButton } from '@/components/finance/updated';
+import { PageTransition } from '@/components/shell/page-transition';
 import { useShell } from '@/components/shell/shell-context';
 import { Button, buttonStyles } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -104,6 +105,7 @@ export function HomeScreen() {
   const showPortfolios = scope === 'all' && (portfolios.data?.length ?? 0) > 1;
 
   return (
+    <PageTransition>
     <div className="grid gap-x-10 pt-3 md:pt-8 lg:grid-cols-[minmax(0,1fr)_340px]">
       <h1 className="sr-only">Home</h1>
       <div className="min-w-0">
@@ -187,8 +189,8 @@ export function HomeScreen() {
         )}
       </aside>
     </div>
+    </PageTransition>
   );
-
 }
 
 function PortfolioList({ base, view }: { base: string; view: ReturnType<typeof usePortfolioSeries>['view'] }) {

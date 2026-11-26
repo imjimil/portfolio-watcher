@@ -9,6 +9,7 @@
   --color-canvas: oklch(0.972 0.006 130);
   --color-surface: oklch(0.993 0.003 130);
   --color-surface-2: oklch(0.948 0.008 130);
+  --color-rail: oklch(0.957 0.008 132);
   --color-line: oklch(0.905 0.008 140);
   --color-ink: oklch(0.25 0.02 165);
   --color-ink-2: oklch(0.45 0.016 165);
@@ -67,6 +68,7 @@
   --color-canvas: oklch(0.2 0.012 168);
   --color-surface: oklch(0.237 0.013 168);
   --color-surface-2: oklch(0.275 0.013 168);
+  --color-rail: oklch(0.215 0.012 168);
   --color-line: oklch(0.31 0.012 165);
   --color-ink: oklch(0.94 0.008 140);
   --color-ink-2: oklch(0.77 0.012 150);

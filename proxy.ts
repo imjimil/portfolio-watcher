@@ -13,6 +13,8 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith('/forgot-password') ||
     pathname.startsWith('/reset-password') ||
     pathname.startsWith('/auth') ||
+    pathname === '/demo' ||
+    pathname.startsWith('/demo/') ||
     (process.env.NODE_ENV !== 'production' && pathname.startsWith('/dev'))
   ) {
     return NextResponse.next();

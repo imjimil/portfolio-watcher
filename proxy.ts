@@ -18,6 +18,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Demo mode: the sample portfolio runs entirely in the browser, so app pages (never /api) skip auth.
+  if (request.cookies.get('pw_demo')?.value === '1' && !pathname.startsWith('/api')) {
+    return NextResponse.next();
+  }
+
   // For all other routes, require authentication
   return await updateSession(request);
 }

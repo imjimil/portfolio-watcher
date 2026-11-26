@@ -126,7 +126,11 @@ function TransactionForm({ req: transaction, open }: { req: TransactionRequest; 
   const submit = async () => {
     const e = validateTransaction(draft, held, todayISO());
     setErrors(e);
-    if (Object.keys(e).length) return;
+    if (Object.keys(e).length) {
+      // Move focus to the first field that needs attention once the errors render.
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('#transaction-form [aria-invalid="true"]')?.focus());
+      return;
+    }
     setSaving(true);
     try {
       let pid = portfolioId;

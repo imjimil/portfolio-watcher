@@ -37,7 +37,8 @@ export function SymbolSearch({ onPick, exclude = [], autoFocus = true }: { onPic
           autoFocus={autoFocus}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search by name or ticker"
+          placeholder="Search by name or ticker…"
+          spellCheck={false}
           autoComplete="off"
           autoCapitalize="characters"
           className="h-12 w-full rounded-control border border-transparent bg-surface-2 pl-10 pr-3.5 type-body text-ink outline-none placeholder:text-ink-3 focus:border-accent focus:bg-surface"

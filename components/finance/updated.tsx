@@ -31,7 +31,7 @@ export function UpdatedButton({ at, onRefresh, busy }: { at: number; onRefresh: 
       className="pressable type-meta inline-flex h-9 items-center gap-1.5 rounded-full px-2 text-ink-3 [@media(hover:hover)]:hover:text-ink-2"
     >
       <ArrowClockwise size={14} className={cn(busy && 'animate-spin')} aria-hidden />
-      {busy ? 'Updating' : `Updated ${ago(at, now)}`}
+      {busy ? 'Updating…' : `Updated ${ago(at, now)}`}
     </button>
   );
 }

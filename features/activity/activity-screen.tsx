@@ -97,7 +97,9 @@ export function ActivityScreen() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ticker or note"
+            placeholder="Search ticker or note…"
+            spellCheck={false}
+            autoComplete="off"
             className="h-11 w-full rounded-control border border-transparent bg-surface pl-10 pr-3.5 type-body text-ink outline-none placeholder:text-ink-3 focus:border-accent"
           />
         </label>

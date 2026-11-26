@@ -1,7 +1,5 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { useId } from 'react';
 import { cn } from '@/lib/cn';
 
 export interface SegmentedOption<T extends string> {
@@ -9,6 +7,7 @@ export interface SegmentedOption<T extends string> {
   label: string;
 }
 
+/** Radio-style segmented control. Switches instantly: it's used many times a day, so it doesn't perform. */
 export function Segmented<T extends string>({
   value,
   options,
@@ -26,8 +25,6 @@ export function Segmented<T extends string>({
   className?: string;
   stretch?: boolean;
 }) {
-  const id = useId();
-  const reduce = useReducedMotion();
   return (
     <div
       role="radiogroup"
@@ -44,21 +41,16 @@ export function Segmented<T extends string>({
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              'relative rounded-full px-3 font-sans font-medium outline-none transition-colors duration-150',
+              'rounded-full px-3 font-sans font-medium outline-none transition-[background-color,color,box-shadow] duration-150 ease-out',
               size === 'md' ? 'h-9 text-[0.875rem]' : 'h-8 text-[0.8125rem]',
               stretch && 'flex-1',
-              active ? 'text-ink' : 'text-ink-3 [@media(hover:hover)]:hover:text-ink-2',
+              active
+                ? 'bg-surface text-ink shadow-[0_1px_2px_oklch(0.25_0.02_165/0.08)]'
+                : 'text-ink-3 [@media(hover:hover)]:hover:text-ink-2',
               'focus-visible:outline-2 focus-visible:outline-accent',
             )}
           >
-            {active && (
-              <motion.span
-                layoutId={`seg-${id}`}
-                className="absolute inset-0 rounded-full bg-surface shadow-[0_1px_2px_oklch(0.25_0.02_165/0.08)]"
-                transition={reduce ? { duration: 0 } : { type: 'spring', bounce: 0, duration: 0.3 }}
-              />
-            )}
-            <span className="relative">{o.label}</span>
+            {o.label}
           </button>
         );
       })}

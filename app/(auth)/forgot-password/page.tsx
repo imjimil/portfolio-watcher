@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
     <AuthCard title="Reset your password" lede="Enter the email you signed up with and we’ll send a link." footer={<AuthLink href="/login">Back to sign in</AuthLink>}>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <Field label="Email" error={error}>
-          {(p) => <Input {...p} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}
+          {(p) => <Input {...p} type="email" autoComplete="email" spellCheck={false} autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} />}
         </Field>
         <Button type="submit" variant="primary" size="lg" block loading={busy} disabled={!email}>
           Send reset link

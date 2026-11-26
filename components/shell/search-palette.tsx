@@ -5,7 +5,7 @@ import { MagnifyingGlass } from '@phosphor-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { Command } from 'cmdk';
 import { useRouter } from 'next/navigation';
-import { useDeferredValue, useEffect, useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 import { CompanyLogo } from '@/components/finance/company-logo';
 import { displayTicker } from '@/lib/currency';
 import { useData } from '@/lib/data/context';
@@ -43,17 +43,6 @@ export function SearchPalette() {
   const view = usePortfolioView();
   const watch = useWatchlist();
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [setSearchOpen]);
-
   const results = useQuery({
     queryKey: qk.search(deferred.toLowerCase()),
     queryFn: () => market.search(deferred),
@@ -85,7 +74,9 @@ export function SearchPalette() {
                 value={q}
                 onValueChange={setQ}
                 autoFocus
-                placeholder="Search by name or ticker"
+                placeholder="Search by name or ticker…"
+                spellCheck={false}
+                autoComplete="off"
                 className="h-14 flex-1 bg-transparent type-body text-ink outline-none placeholder:text-ink-3"
               />
               <Dialog.Close className="type-ui h-10 rounded-full px-2 text-accent md:hidden">Cancel</Dialog.Close>

@@ -41,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${literata.variable} ${radioCanada.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <link rel="preconnect" href="https://img.logo.dev" crossOrigin="" />
       </head>
       <body className="bg-canvas text-ink font-sans antialiased">
         <Providers>{children}</Providers>

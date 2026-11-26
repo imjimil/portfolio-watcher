@@ -12,7 +12,7 @@ export function Ticker({ symbol, name, className }: { symbol: string; name?: str
   const { ticker } = displayTicker(symbol);
   return (
     <span className={cn('min-w-0', className)}>
-      <span className="type-ui-strong block truncate text-ink">{ticker}</span>
+      <span className="type-ui-strong block truncate text-ink" translate="no">{ticker}</span>
       <span className="type-meta block truncate text-ink-3">{tickerSubtitle(symbol, name)}</span>
     </span>
   );

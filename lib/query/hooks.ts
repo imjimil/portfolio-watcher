@@ -310,7 +310,7 @@ export function useDeleteTransactions() {
     onSuccess: (_r, txs) => {
       const label = txs.length === 1 ? `Deleted ${describeTx(txs[0])}` : `Deleted ${txs.length} transactions`;
       toast(label, {
-        action: { label: 'Undo', onClick: () => add.mutate(txs.map(({ id: _id, ...rest }) => rest)) },
+        action: { label: 'Undo', onClick: () => add.mutate(txs.map((t) => ({ portfolioId: t.portfolioId, symbol: t.symbol, type: t.type, quantity: t.quantity, price: t.price, date: t.date, fees: t.fees, notes: t.notes }))) },
       });
     },
     onError: (e, _v, ctx) => {

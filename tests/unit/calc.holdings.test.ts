@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computePortfolio } from '@/lib/calc/holdings';
-import { calculateHoldings } from '@/lib/portfolioCalculator';
+import { calculateHoldings } from '../fixtures/legacy-calculator';
 import { fxCad, fxUsdOnly, mixed, mixedQuotes, quote, tx } from '../fixtures/portfolio';
 
 const finite = (o: object) =>

@@ -4,13 +4,9 @@ import Link from 'next/link';
 import { Banner } from '@/components/ui/banner';
 import { useData } from '@/lib/data/context';
 import { AlertWatcher } from '@/features/watchlist/alert-watcher';
-import { WatchSheet } from '@/features/watchlist/watch-sheet';
-import { TransactionSheet } from '@/features/transactions/transaction-sheet';
-import { ImportSheet } from '@/features/import/import-sheet';
-import { CreatePortfolioSheet } from '@/features/portfolios/create-sheet';
-import { AddSheet } from './add-sheet';
+import { KeyboardShortcuts } from './keyboard-shortcuts';
+import { LazyOverlays } from './lazy-overlays';
 import { Rail } from './rail';
-import { SearchPalette } from './search-palette';
 import { ShellProvider } from './shell-context';
 import { TabBar } from './tab-bar';
 import { TopBar } from './top-bar';
@@ -36,11 +32,17 @@ function DemoNotice() {
 export function AppShell({ children, sheets }: { children: React.ReactNode; sheets?: React.ReactNode }) {
   return (
     <ShellProvider>
+      <a
+        href="#main"
+        className="sr-only z-[70] rounded-control bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+      >
+        Skip to content
+      </a>
       <div className="flex min-h-dvh">
         <Rail />
         <div className="min-w-0 flex-1">
           <TopBar />
-          <main className="mx-auto w-full max-w-[1180px] px-5 pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pb-16 lg:px-10">
+          <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1180px] outline-none px-5 pb-[calc(96px+env(safe-area-inset-bottom))] md:px-8 md:pb-16 lg:px-10">
             <div className="pt-2 md:pt-6">
               <DemoNotice />
             </div>
@@ -49,12 +51,8 @@ export function AppShell({ children, sheets }: { children: React.ReactNode; shee
         </div>
       </div>
       <TabBar />
-      <SearchPalette />
-      <AddSheet />
-      <WatchSheet />
-      <TransactionSheet />
-      <ImportSheet />
-      <CreatePortfolioSheet />
+      <LazyOverlays />
+      <KeyboardShortcuts />
       <AlertWatcher />
       {sheets}
     </ShellProvider>

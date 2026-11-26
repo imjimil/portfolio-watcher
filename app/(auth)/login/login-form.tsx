@@ -50,7 +50,7 @@ export function LoginForm() {
     >
       {message && <Banner tone="accent" className="mb-5">{message}</Banner>}
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <Field label="Email">{(p) => <Input {...p} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
+        <Field label="Email">{(p) => <Input {...p} type="email" autoComplete="email" spellCheck={false} autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
         <Field label="Password" error={error}>
           {(p) => <Input {...p} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
         </Field>

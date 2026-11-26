@@ -80,7 +80,7 @@ function DesktopDialog({ open, onOpenChange, title, description, children, foote
               <X size={18} />
             </Dialog.Close>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-5">{children}</div>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-5">{children}</div>
           {footer && <div className="border-t border-line px-6 py-4">{footer}</div>}
         </Dialog.Popup>
       </Dialog.Portal>

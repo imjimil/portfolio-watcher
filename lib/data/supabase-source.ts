@@ -1,5 +1,4 @@
 import type { SupabaseClient, User } from '@supabase/supabase-js';
-import { createClient } from '@/lib/supabase/client';
 import type { Alert, NewTransaction, PortfolioMeta, Profile, Transaction, WatchlistItem } from '@/types/domain';
 import type { DataSource } from './source';
 
@@ -54,10 +53,12 @@ function check<T>(res: { data: T; error: { message: string } | null }): T {
 
 export function createSupabaseSource(injected?: SupabaseClient): DataSource {
   let instance: SupabaseClient | null = injected ?? null;
-  const db = (): SupabaseClient => (instance ??= createClient() as unknown as SupabaseClient);
+  // Loaded on first use, so demo mode and the landing page never download supabase-js.
+  const db = async (): Promise<SupabaseClient> =>
+    (instance ??= (await import('@/lib/supabase/client')).createClient() as unknown as SupabaseClient);
   let userPromise: Promise<User> | null = null;
   const user = () => {
-    userPromise ??= db().auth.getUser().then(({ data, error }) => {
+    userPromise ??= db().then((c) => c.auth.getUser()).then(({ data, error }) => {
       if (error || !data.user) {
         userPromise = null;
         throw new Error('You are signed out. Sign in again to continue.');
@@ -72,7 +73,7 @@ export function createSupabaseSource(injected?: SupabaseClient): DataSource {
 
     async getProfile() {
       const u = await user();
-      const { data } = await db().from('profiles').select('*').eq('id', u.id).maybeSingle();
+      const { data } = await (await db()).from('profiles').select('*').eq('id', u.id).maybeSingle();
       const meta = (u.user_metadata ?? {}) as Row;
       return {
         id: u.id,
@@ -86,54 +87,54 @@ export function createSupabaseSource(injected?: SupabaseClient): DataSource {
     async updateProfile(p) {
       const u = await user();
       if (p.baseCurrency !== undefined || p.name !== undefined) {
-        const { data, error } = await db().auth.updateUser({
+        const { data, error } = await (await db()).auth.updateUser({
           data: { ...(p.baseCurrency !== undefined && { base_currency: p.baseCurrency }), ...(p.name !== undefined && { name: p.name }) },
         });
         if (error) throw new Error(error.message);
         userPromise = Promise.resolve(data.user);
       }
       if (p.name !== undefined) {
-        check(await db().from('profiles').update({ name: p.name, updated_at: new Date().toISOString() }).eq('id', u.id));
+        check(await (await db()).from('profiles').update({ name: p.name, updated_at: new Date().toISOString() }).eq('id', u.id));
       }
       return this.getProfile();
     },
 
     async listPortfolios() {
       const u = await user();
-      const rows = check(await db().from('portfolios').select('id,name,description,created_at').eq('user_id', u.id).order('created_at'));
+      const rows = check(await (await db()).from('portfolios').select('id,name,description,created_at').eq('user_id', u.id).order('created_at'));
       return (rows ?? []).map((r: Row) => ({ id: String(r.id), name: String(r.name), description: s(r.description), createdAt: String(r.created_at) }));
     },
 
     async createPortfolio({ name, description }) {
       const u = await user();
-      const r = check(await db().from('portfolios').insert({ user_id: u.id, name, description: description ?? null }).select().single()) as Row;
+      const r = check(await (await db()).from('portfolios').insert({ user_id: u.id, name, description: description ?? null }).select().single()) as Row;
       return { id: String(r.id), name: String(r.name), description: s(r.description), createdAt: String(r.created_at) } satisfies PortfolioMeta;
     },
 
     async updatePortfolio(id, patch) {
-      check(await db().from('portfolios').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id));
+      check(await (await db()).from('portfolios').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id));
     },
 
     async deletePortfolio(id) {
-      check(await db().from('portfolios').delete().eq('id', id));
+      check(await (await db()).from('portfolios').delete().eq('id', id));
     },
 
     async getDefaultPortfolioId() {
       const u = await user();
-      const { data } = await db().from('active_portfolios').select('portfolio_id').eq('user_id', u.id).maybeSingle();
+      const { data } = await (await db()).from('active_portfolios').select('portfolio_id').eq('user_id', u.id).maybeSingle();
       return s(data?.portfolio_id) ?? null;
     },
 
     async setDefaultPortfolioId(id) {
       const u = await user();
-      if (id) check(await db().from('active_portfolios').upsert({ user_id: u.id, portfolio_id: id, updated_at: new Date().toISOString() }));
-      else check(await db().from('active_portfolios').delete().eq('user_id', u.id));
+      if (id) check(await (await db()).from('active_portfolios').upsert({ user_id: u.id, portfolio_id: id, updated_at: new Date().toISOString() }));
+      else check(await (await db()).from('active_portfolios').delete().eq('user_id', u.id));
     },
 
     async listTransactions() {
       const u = await user();
       const rows = check(
-        await db().from('transactions').select('*, portfolios!inner(user_id)').eq('portfolios.user_id', u.id).order('date').order('created_at'),
+        await (await db()).from('transactions').select('*, portfolios!inner(user_id)').eq('portfolios.user_id', u.id).order('date').order('created_at'),
       );
       return (rows ?? []).map(toTransaction);
     },
@@ -142,23 +143,23 @@ export function createSupabaseSource(injected?: SupabaseClient): DataSource {
       if (txs.length === 0) return [];
       const out: Transaction[] = [];
       for (let i = 0; i < txs.length; i += 500) {
-        const rows = check(await db().from('transactions').insert(txs.slice(i, i + 500).map(fromTransaction)).select());
+        const rows = check(await (await db()).from('transactions').insert(txs.slice(i, i + 500).map(fromTransaction)).select());
         out.push(...(rows ?? []).map(toTransaction));
       }
       return out;
     },
 
     async updateTransaction(t) {
-      check(await db().from('transactions').update(fromTransaction(t)).eq('id', t.id));
+      check(await (await db()).from('transactions').update(fromTransaction(t)).eq('id', t.id));
     },
 
     async deleteTransactions(ids) {
-      if (ids.length) check(await db().from('transactions').delete().in('id', ids));
+      if (ids.length) check(await (await db()).from('transactions').delete().in('id', ids));
     },
 
     async listWatchlist() {
       const u = await user();
-      const rows = check(await db().from('watchlist').select('*').eq('user_id', u.id).order('created_at', { ascending: false }));
+      const rows = check(await (await db()).from('watchlist').select('*').eq('user_id', u.id).order('created_at', { ascending: false }));
       return (rows ?? []).map(
         (r: Row): WatchlistItem => ({
           symbol: String(r.symbol),
@@ -175,7 +176,7 @@ export function createSupabaseSource(injected?: SupabaseClient): DataSource {
     async upsertWatchlist(item) {
       const u = await user();
       check(
-        await db().from('watchlist').upsert(
+        await (await db()).from('watchlist').upsert(
           {
             user_id: u.id,
             symbol: item.symbol,
@@ -193,12 +194,12 @@ export function createSupabaseSource(injected?: SupabaseClient): DataSource {
 
     async removeWatchlist(symbols) {
       const u = await user();
-      if (symbols.length) check(await db().from('watchlist').delete().eq('user_id', u.id).in('symbol', symbols));
+      if (symbols.length) check(await (await db()).from('watchlist').delete().eq('user_id', u.id).in('symbol', symbols));
     },
 
     async listAlerts() {
       const u = await user();
-      const rows = check(await db().from('alerts').select('*').eq('user_id', u.id).order('created_at'));
+      const rows = check(await (await db()).from('alerts').select('*').eq('user_id', u.id).order('created_at'));
       return (rows ?? []).map(toAlert);
     },
 
@@ -206,13 +207,13 @@ export function createSupabaseSource(injected?: SupabaseClient): DataSource {
       const u = await user();
       const row = { user_id: u.id, symbol: a.symbol, type: a.type, value: a.value, is_active: a.isActive, triggered: a.triggered };
       const r = a.id
-        ? check(await db().from('alerts').update(row).eq('id', a.id).select().single())
-        : check(await db().from('alerts').insert(row).select().single());
+        ? check(await (await db()).from('alerts').update(row).eq('id', a.id).select().single())
+        : check(await (await db()).from('alerts').insert(row).select().single());
       return toAlert(r as Row);
     },
 
     async deleteAlert(id) {
-      check(await db().from('alerts').delete().eq('id', id));
+      check(await (await db()).from('alerts').delete().eq('id', id));
     },
   };
 }

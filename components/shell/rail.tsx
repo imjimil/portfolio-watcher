@@ -12,7 +12,7 @@ import { Avatar } from './top-bar';
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn('font-serif text-[1.25rem] font-medium tracking-[-0.01em] text-ink [font-variation-settings:"opsz"_24]', className)}>
+    <span translate="no" className={cn('font-serif text-[1.25rem] font-medium tracking-[-0.01em] text-ink [font-variation-settings:"opsz"_24]', className)}>
       Portfolio Watcher
     </span>
   );

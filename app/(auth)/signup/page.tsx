@@ -55,7 +55,7 @@ export default function SignupPage() {
     >
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <Field label="Name">{(p) => <Input {...p} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />}</Field>
-        <Field label="Email">{(p) => <Input {...p} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
+        <Field label="Email">{(p) => <Input {...p} type="email" autoComplete="email" spellCheck={false} autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
         <Field label="Password" hint={error ? undefined : 'At least 8 characters.'} error={error}>
           {(p) => <Input {...p} type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}
         </Field>

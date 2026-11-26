@@ -1,204 +1,102 @@
 # Portfolio Watcher
 
-A stock portfolio tracking app I built to manage my investments. It tracks multiple portfolios, calculates gains/losses, and gives you a clean view of how your stocks are performing.
+Your portfolio, kept in order. Portfolio Watcher rebuilds your holdings from your own trades, prices them through the day, and tells you plainly how you're doing, across every account and currency.
 
-**Live Demo:** [https://portfolio-watcher-lemon.vercel.app/](https://portfolio-watcher-lemon.vercel.app/)
+**Live:** [portfolio-watcher-lemon.vercel.app](https://portfolio-watcher-lemon.vercel.app/), with a no-account sample at `/demo`.
 
-## Screenshots
+| Home, phone | Home, desktop |
+|---|---|
+| ![Home on a phone](screenshots/home-mobile.png) | ![Home on desktop](screenshots/home-desktop.png) |
 
-![Landing Page](screenshots/landing.png)
-*Landing page with animated background and feature highlights*
-
-![Dashboard](screenshots/dashboard.png)
-*Main dashboard showing portfolio overview, performance chart, and stats*
-
-![Holdings](screenshots/holdings.png)
-*Holdings page with detailed stock information and allocation chart*
-
-![Watchlist](screenshots/watchlist.png)
-*Watchlist with real-time prices and sparklines*
-
-![Transactions](screenshots/transactions.png)
-*Transaction history with filtering and bulk operations*
+| Holdings | Stock page, dark | Watchlist |
+|---|---|---|
+| ![Holdings](screenshots/holdings-desktop.png) | ![Stock page](screenshots/stock-mobile.png) | ![Watchlist](screenshots/watchlist-desktop.png) |
 
 ## What it does
 
-Track your stock portfolios with real-time prices, transaction history, and performance analytics. You can create multiple portfolios, import transactions from CSV (Yahoo Finance format), set price alerts, and monitor stocks on a watchlist.
+- **One honest number.** Multiple portfolios (a TFSA, an RRSP, a taxable account) shown separately or together. Canadian and US listings keep their own currency, and totals convert to your base currency (CAD or USD) at the rate on each trade date.
+- **Returns that match reality.** Total return counts unrealized gains, realized gains from sales, and dividends.
+- **The ledger line.** Home opens with a plain sentence ("Up $412.18 today. Hammond Power did most of the work."), your balance, and a chart. Drag across the chart, or use the arrow keys, to see any past day.
+- **Stock pages** with your position, transactions, notes, key facts, a 52-week range, and a target.
+- **Watchlist** with targets, alerts that are checked in the app as prices refresh, categories, and a side-by-side comparison.
+- **Activity** grouped by month, with search, filters, undoable deletes, and CSV export.
+- **CSV import** from a Yahoo Finance portfolio export, with a preview and a reason for every row that can't come in.
+- **Market** overview: indices by region, futures and FX, and sector movers.
+- **Installable** on iPhone and Android (PWA), with light and dark themes that follow the system.
 
-The app uses Yahoo Finance for stock data (no API key needed), stores everything in Supabase, and has a responsive design that works well on mobile and desktop.
+## Stack
 
-## Features
+Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS 4 with design tokens, TanStack Query, Supabase (auth and Postgres), Base UI, Vaul, Sonner, NumberFlow, Motion, d3-shape. Prices come from Yahoo Finance through the app's own API routes.
 
-**Portfolio Management**
-- Create and manage multiple portfolios
-- Track buy/sell/dividend transactions
-- Automatic holding calculations
-- CSV import from Yahoo Finance exports
-- Real-time portfolio value updates
+The design system (type, colour, motion, components) is documented in [DESIGN.md](DESIGN.md). The full redesign rationale is in [docs/superpowers/specs](docs/superpowers/specs/2026-11-25-portfolio-watcher-redesign-design.md).
 
-**Analytics & Charts**
-- Portfolio performance over time (1D, 5D, 1M, 6M, YTD, All)
-- Gain/loss calculations with percentages
-- Asset allocation pie charts
-- Cost basis tracking
-- Period-based performance comparisons
+## Getting started
 
-**Watchlist**
-- Monitor stocks without adding to portfolio
-- Real-time price updates with sparklines
-- Price alerts (above/below thresholds)
-- Target price tracking
-- Quick add/remove with undo
+Requires Node 20 or newer and a Supabase project.
 
-**Transactions**
-- Full transaction history with filtering
-- Edit and delete transactions
-- Bulk operations
-- Chronological sorting
-- Export to CSV
-
-**User Experience**
-- Dark mode
-- Responsive design (mobile-first)
-- Skeleton loading states
-- Toast notifications with undo
-- Smooth animations and transitions
-
-## Tech Stack
-
-- **Next.js 14** (App Router) - React framework
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **Supabase** - Database and authentication
-- **Recharts** - Data visualization
-- **Lucide React** - Icons
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18 or higher
-- A Supabase account (free tier works fine)
-
-### Setup
-
-1. Clone the repo:
-```bash
-git clone <your-repo-url>
-cd portfolio-watcher
-```
-
-2. Install dependencies:
 ```bash
 npm install
-```
-
-3. Set up environment variables:
-Create a `.env.local` file in the root directory:
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-LOGO_DEV_API_KEY=your_logo_dev_api_key
-```
-
-4. Set up the database:
-Run the SQL schema from `supabase/schema.sql` in your Supabase SQL editor. This creates the tables for portfolios, transactions, watchlist, and alerts.
-
-5. Configure Supabase Auth:
-In your Supabase dashboard, set up email authentication and configure the redirect URLs:
-- `http://localhost:3000/auth/callback` (development)
-- `https://yourdomain.com/auth/callback` (production)
-- `http://localhost:3000/reset-password` (password reset)
-- `https://yourdomain.com/reset-password` (password reset)
-
-6. Run the dev server:
-```bash
+cp .env.example .env.local   # then fill in the values below
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+`.env.local`:
 
-### Building for Production
-
-```bash
-npm run build
-npm start
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_LOGO_DEV_API_KEY=optional_logo_dev_key   # company logos; monograms are shown without it
 ```
 
-For deployment, check out `DEPLOYMENT.md` for detailed Vercel setup instructions.
+Database: run `supabase/schema.sql` (and `supabase/migrations/*.sql`) in the Supabase SQL editor. The base-currency setting lives in Supabase Auth user metadata, so no extra migration is needed.
 
-## How it works
+Auth redirect URLs to allow in Supabase: `http://localhost:3000/auth/callback` and `https://<your-domain>/auth/callback` (sign-up confirmation and password reset both use it).
 
-**Stock Data**
-The app fetches stock prices from Yahoo Finance's public API endpoints. No API key required. Data is cached client-side to reduce API calls, and there's smart cache invalidation to keep prices fresh.
+You don't need an account to look around: open `/demo` for a sample portfolio that runs entirely in the browser.
 
-**Data Storage**
-Everything is stored in Supabase - portfolios, transactions, watchlist items, and user alerts. The app syncs transactions to keep the database in sync with client state.
+## Scripts
 
-**Calculations**
-Portfolio values are calculated by:
-1. Fetching current prices for all holdings
-2. Calculating total cost basis from transactions
-3. Computing unrealized gains/losses
-4. Tracking performance over different time periods
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint (Next + React Compiler rules) |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Unit tests (Vitest): formatting, currency, the calculation engine, parsing, sentences |
+| `npm run test:e2e` | End-to-end tests (Playwright) on a phone and a desktop viewport, including axe accessibility checks in both themes |
 
-Historical portfolio values are calculated by reconstructing the portfolio at different points in time using transaction history and historical price data.
-
-## Project Structure
+## Project structure
 
 ```
 app/
-  ├── api/              # API routes for stock data
-  ├── auth/             # Authentication pages
-  ├── dashboard/        # Main dashboard
-  ├── holdings/         # Holdings page
-  ├── transactions/     # Transaction history
-  ├── watchlist/        # Watchlist page
-  └── profile/          # User profile
-
+  (marketing)/   landing page
+  (auth)/        sign in, sign up, password reset
+  (app)/         Home (/dashboard), holdings, stock/[symbol], watchlist, market, activity, settings
+  api/           quotes (batched), history, fx, search: thin wrappers over Yahoo Finance
+  demo/          enter and leave the no-account sample
 components/
-  ├── skeletons/        # Loading state components
-  └── ...               # Various UI components
-
+  ui/            primitives: buttons, inputs, segmented control, responsive sheet, menus, lists, swipe rows
+  finance/       money, deltas, tickers, logos, the ledger line, holding and transaction rows
+  charts/        performance chart (1:1 scrub), sparkline, allocation bar, range bar, indexed comparison
+  shell/         tab bar, rail, top bar, search, add menu, lazy overlays
+features/        one folder per screen or flow (home, holdings, stock, watchlist, activity, transactions, import, market, settings, landing, auth)
 lib/
-  ├── stockService.ts   # Stock data fetching
-  ├── storage.ts        # Supabase operations
-  ├── portfolioCalculator.ts  # Portfolio calculations
-  ├── portfolioPerformance.ts # Performance metrics
-  └── historicalPortfolio.ts  # Historical data
-
-supabase/
-  ├── schema.sql        # Database schema
-  └── migrations/       # Database migrations
+  calc/          pure, tested engine: average-cost holdings, FX, realized gains, dividends, value series
+  data/          DataSource and MarketSource (Supabase and API routes, or the demo fixture and synthetic market)
+  query/         TanStack Query hooks and keys
+  format.ts      money, percent and date formatting (Intl, real minus sign)
+styles/tokens.css   design tokens for both themes
+tests/           unit tests, e2e tests, fixtures (recorded Yahoo responses, a sample CSV)
 ```
 
-## Key Implementation Details
+## How the numbers work
 
-**Transaction Syncing**
-When you delete or modify transactions, the app uses a sync function that compares the current state with the database and only makes the necessary changes (insert/update/delete). This prevents unnecessary database calls.
+- Holdings use the average-cost method. A buy adds its cost (including fees) at the trade-date exchange rate; a sale realizes the gain against that converted cost; a dividend adds its amount at its payment date's rate.
+- Current value converts at today's rate. If a historical rate is missing, today's rate is used and the screen says so.
+- A holding without a current price is left out of totals and called out, rather than counted as zero.
+- Period changes on the chart exclude money you added or took out, so a deposit never looks like a gain.
 
-**Caching Strategy**
-Stock prices are cached with different TTLs:
-- Real-time quotes: 1 minute
-- Search results: 5 minutes
-- Historical data: varies by period
-
-The cache is invalidated when data becomes stale, and you can force a refresh from the UI.
-
-**Performance Optimizations**
-- Memoized calculations for expensive operations
-- Debounced search inputs
-- Lazy loading for charts
-- Optimistic UI updates
-- Client-side caching to reduce API calls
-
-
-## Notes
-
-- Yahoo Finance API is free but rate limits can apply with heavy usage
-- The app handles missing data gracefully (e.g., when markets are closed)
-- Historical data uses forward-fill for missing intraday prices to prevent chart gaps
-- All calculations use proper date handling to avoid timezone issues
+Prices can be delayed. Portfolio Watcher shows your own records and isn't investment advice.
 
 ## License
 

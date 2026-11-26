@@ -28,7 +28,7 @@ describe('watchSentence', () => {
         { symbol: 'NVDA', changePct: -0.4, distancePct: 2.1 },
         { symbol: 'TD.TO', changePct: 0.2, distancePct: -1.5 },
       ]),
-    ).toBe('3 names. Two are within 3% of your target. Biggest move today: HD +0.98%.');
+    ).toBe('3 names. 2 are within 3% of your target. Biggest move today: HD +0.98%.');
   });
   it('handles a single name with no targets', () => {
     expect(watchSentence([{ symbol: 'AAPL', changePct: -1.2 }])).toBe('1 name. Biggest move today: AAPL −1.20%.');

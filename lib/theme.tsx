@@ -9,12 +9,11 @@ const KEY = 'theme';
 const QUERY = '(prefers-color-scheme: dark)';
 
 /** Runs before paint (inlined by the root layout) so the first frame already has the right theme. */
-export const themeBootScript = `(function(){try{var p=localStorage.getItem('${KEY}');var d=p==='dark'||((p===null||p==='system')&&matchMedia('${QUERY}').matches);var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light'}catch(e){}})()`;
+export const themeBootScript = `(function(){try{var p=localStorage.getItem('${KEY}');var d=p==='dark'||((p===null||p==='system')&&matchMedia('${QUERY}').matches);var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light'}catch(e){}})()`;
 
 function apply(resolved: Resolved) {
   const root = document.documentElement;
   root.dataset.theme = resolved;
-  root.classList.toggle('dark', resolved === 'dark');
   root.style.colorScheme = resolved;
 }
 

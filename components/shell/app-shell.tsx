@@ -6,6 +6,8 @@ import { useData } from '@/lib/data/context';
 import { AlertWatcher } from '@/features/watchlist/alert-watcher';
 import { WatchSheet } from '@/features/watchlist/watch-sheet';
 import { TransactionSheet } from '@/features/transactions/transaction-sheet';
+import { ImportSheet } from '@/features/import/import-sheet';
+import { CreatePortfolioSheet } from '@/features/portfolios/create-sheet';
 import { AddSheet } from './add-sheet';
 import { Rail } from './rail';
 import { SearchPalette } from './search-palette';
@@ -51,6 +53,8 @@ export function AppShell({ children, sheets }: { children: React.ReactNode; shee
       <AddSheet />
       <WatchSheet />
       <TransactionSheet />
+      <ImportSheet />
+      <CreatePortfolioSheet />
       <AlertWatcher />
       {sheets}
     </ShellProvider>

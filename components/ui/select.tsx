@@ -3,6 +3,7 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { CaretUpDown, Check } from '@phosphor-icons/react/dist/ssr';
 import { cn } from '@/lib/cn';
+import { useIsDesktop } from './use-media';
 
 export interface SelectOption {
   value: string;
@@ -25,6 +26,28 @@ export function Select({
   'aria-invalid'?: boolean;
   'aria-describedby'?: string;
 }) {
+  const desktop = useIsDesktop();
+  if (!desktop) {
+    // Phones get the OS picker: thumb-friendly, and it never fights a bottom sheet for pointer events.
+    return (
+      <div className={cn('relative', className)}>
+        <select
+          id={id}
+          {...aria}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-12 w-full appearance-none rounded-control border border-transparent bg-surface-2 px-3.5 pr-10 type-body text-ink outline-none focus:border-accent"
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        <CaretUpDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-3" aria-hidden />
+      </div>
+    );
+  }
   return (
     <BaseSelect.Root items={options} value={value} onValueChange={(v) => v != null && onChange(String(v))}>
       <BaseSelect.Trigger

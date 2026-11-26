@@ -1,36 +1,66 @@
 @import 'tailwindcss';
+@import '../styles/tokens.css';
 
+/* Legacy pages (removed in Phase 8) still use `dark:` utilities keyed off the html class. */
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-line, currentcolor);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--color-accent) 26%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-accent);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  * {
+    scrollbar-color: color-mix(in oklch, var(--color-ink-3) 45%, transparent) transparent;
+    scrollbar-width: thin;
   }
 }
 
-@utility text-balance {
-  text-wrap: balance;
-}
-
 @utility scrollbar-hide {
-  /* Hide scrollbar for horizontal scroll areas */
   -ms-overflow-style: none;
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -38,166 +68,19 @@
   }
 }
 
-@utility tabular-nums {
-  /* Tabular numbers for consistent width */
-  font-variant-numeric: tabular-nums;
+@utility text-balance {
+  text-wrap: balance;
 }
 
-@layer utilities {
-  :root {
-    --background: #ffffff;
-    --foreground: #171717;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
-
-  .dark {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-
-  html {
-    overflow-x: hidden;
-  }
-
-  body {
-    color: var(--foreground);
-    background: var(--background);
-    font-feature-settings:
-      'rlig' 1,
-      'calt' 1;
-    overflow-x: hidden;
-    max-width: 100vw;
+  .pressable:active:not(:disabled) {
+    transform: none;
   }
 }
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #444;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #666;
-}
-
-/* Grid pattern for landing page */
-.bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.dark .bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-}
-
-/* Animated gradients */
-@keyframes gradient {
-  0%, 100% {
-    transform: translate(0%, 0%) scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(10%, 10%) scale(1.1);
-    opacity: 0.4;
-  }
-}
-
-@keyframes gradient-reverse {
-  0%, 100% {
-    transform: translate(0%, 0%) scale(1);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translate(-10%, -10%) scale(1.1);
-    opacity: 0.3;
-  }
-}
-
-.animate-gradient {
-  animation: gradient 15s ease infinite;
-}
-
-.animate-gradient-reverse {
-  animation: gradient-reverse 20s ease infinite;
-}
-
-.animate-gradient-slow {
-  animation: gradient 25s ease infinite;
-}
-
-/* Blob animation for premium effect */
-@keyframes blob {
-  0%, 100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-}
-
-.animate-blob {
-  animation: blob 7s ease-in-out infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-/* Gradient text animation */
-@keyframes gradient-text {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-gradient-text {
-  background-size: 200% auto;
-  animation: gradient-text 3s ease infinite;
-}
-
-/* Pulse slow animation */
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 3s ease-in-out infinite;
-}
-

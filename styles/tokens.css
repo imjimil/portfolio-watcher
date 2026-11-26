@@ -1,0 +1,186 @@
+/*
+  Portfolio Watcher design tokens ("Kept ledger").
+  Source of truth: docs/superpowers/specs/2026-11-25-portfolio-watcher-redesign-design.md §5–6.
+  Light values live in @theme; dark values re-point the same variables under [data-theme="dark"].
+*/
+
+@theme {
+  /* Surfaces & ink */
+  --color-canvas: oklch(0.972 0.006 130);
+  --color-surface: oklch(0.993 0.003 130);
+  --color-surface-2: oklch(0.948 0.008 130);
+  --color-line: oklch(0.905 0.008 140);
+  --color-ink: oklch(0.25 0.02 165);
+  --color-ink-2: oklch(0.45 0.016 165);
+  --color-ink-3: oklch(0.52 0.012 165);
+
+  /* Roles */
+  --color-accent: oklch(0.47 0.12 262);
+  --color-on-accent: oklch(0.985 0.004 130);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 12%, var(--color-surface));
+  --color-gain: oklch(0.5 0.11 152);
+  --color-loss: oklch(0.52 0.15 22);
+  --color-warning: oklch(0.56 0.12 70);
+  --color-warning-soft: color-mix(in oklch, var(--color-warning) 14%, var(--color-surface));
+  --color-overlay: oklch(0.25 0.02 165 / 0.4);
+
+  /* Data: categorical, fixed order (validated with the dataviz palette validator) */
+  --color-cat-1: #3860ac;
+  --color-cat-2: #c0851f;
+  --color-cat-3: #008f83;
+  --color-cat-4: #884f91;
+  --color-cat-5: #50a9d9;
+  --color-cat-6: #ac5c2e;
+  --color-cat-other: var(--color-ink-3);
+
+  /* Type families (next/font variables are set on <html>) */
+  --font-serif: var(--font-literata), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-radio-canada), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shape */
+  --radius-logo: 10px;
+  --radius-control: 12px;
+  --radius-group: 18px;
+  --radius-sheet: 24px;
+
+  /* Depth: floating layers only, tinted from ink */
+  --shadow-float: 0 1px 2px oklch(0.25 0.02 165 / 0.06), 0 8px 24px -6px oklch(0.25 0.02 165 / 0.16);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --dur-press: 120ms;
+  --dur-micro: 160ms;
+  --dur-pop: 180ms;
+  --dur-menu: 200ms;
+  --dur-route: 260ms;
+  --dur-sheet: 500ms;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: oklch(0.2 0.012 168);
+  --color-surface: oklch(0.237 0.013 168);
+  --color-surface-2: oklch(0.275 0.013 168);
+  --color-line: oklch(0.31 0.012 165);
+  --color-ink: oklch(0.94 0.008 140);
+  --color-ink-2: oklch(0.77 0.012 150);
+  --color-ink-3: oklch(0.66 0.012 150);
+  --color-accent: oklch(0.76 0.1 262);
+  --color-on-accent: oklch(0.2 0.012 168);
+  --color-gain: oklch(0.78 0.13 152);
+  --color-loss: oklch(0.74 0.13 22);
+  --color-warning: oklch(0.8 0.12 80);
+  --color-overlay: oklch(0 0 0 / 0.55);
+  --color-cat-1: #6991dc;
+  --color-cat-2: #c5953b;
+  --color-cat-3: #0f9b89;
+  --color-cat-4: #9a579e;
+  --color-cat-5: #49a8ce;
+  --color-cat-6: #b66028;
+  --shadow-float: 0 1px 2px oklch(0 0 0 / 0.3), 0 10px 28px -8px oklch(0 0 0 / 0.55);
+}
+
+/* Type roles (§5.2). Mobile first; desktop steps at 1024px. Color is never part of a role. */
+@utility type-hero {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 3.25rem;
+  font-weight: 420;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 72;
+  font-variant-numeric: lining-nums tabular-nums;
+  @media (min-width: 1024px) {
+    font-size: 4rem;
+    line-height: 4.25rem;
+  }
+}
+@utility type-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 32;
+  @media (min-width: 1024px) {
+    font-size: 2rem;
+    line-height: 2.375rem;
+  }
+}
+@utility type-section {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 24;
+  @media (min-width: 1024px) {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+}
+@utility type-sentence {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 18;
+  font-variant-numeric: lining-nums proportional-nums;
+  text-wrap: pretty;
+  @media (min-width: 1024px) {
+    font-size: 1.1875rem;
+    line-height: 1.75rem;
+  }
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility type-ui {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+@utility type-ui-strong {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+@utility type-meta {
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  line-height: 1.125rem;
+  font-weight: 400;
+}
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+/* Numerals */
+@utility num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@utility narrow {
+  font-stretch: 87.5%;
+}
+
+/* Press feedback, gated for reduced motion below */
+@utility pressable {
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-micro) ease,
+    color var(--dur-micro) ease;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}

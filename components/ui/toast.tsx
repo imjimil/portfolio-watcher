@@ -1,15 +1,15 @@
 'use client';
 
-import { useTheme } from 'next-themes';
+import { useThemePreference } from '@/lib/theme';
 import { Toaster as Sonner, toast } from 'sonner';
 
 export { toast };
 
 export function Toaster() {
-  const { resolvedTheme } = useTheme();
+  const { resolved } = useThemePreference();
   return (
     <Sonner
-      theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+      theme={resolved === 'dark' ? 'dark' : 'light'}
       position="bottom-center"
       offset={24}
       mobileOffset={{ bottom: 'calc(84px + env(safe-area-inset-bottom))' }}

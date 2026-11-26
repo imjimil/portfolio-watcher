@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Literata, Radio_Canada } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers';
+import { themeBootScript } from '@/lib/theme';
 
 const literata = Literata({
   subsets: ['latin'],
@@ -38,6 +39,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${literata.variable} ${radioCanada.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="bg-canvas text-ink font-sans antialiased">
         <Providers>{children}</Providers>
       </body>

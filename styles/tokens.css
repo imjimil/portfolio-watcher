@@ -20,7 +20,7 @@
   --color-accent-soft: color-mix(in oklch, var(--color-accent) 12%, var(--color-surface));
   --color-gain: oklch(0.5 0.11 152);
   --color-loss: oklch(0.52 0.15 22);
-  --color-warning: oklch(0.56 0.12 70);
+  --color-warning: oklch(0.5 0.11 70);
   --color-warning-soft: color-mix(in oklch, var(--color-warning) 14%, var(--color-surface));
   --color-overlay: oklch(0.25 0.02 165 / 0.4);
 
@@ -182,5 +182,15 @@
     color var(--dur-micro) ease;
   &:active:not(:disabled) {
     transform: scale(0.97);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
   }
 }

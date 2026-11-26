@@ -44,3 +44,6 @@ MARKET_INDEX_PLAN.md
 # playwright
 /test-results/
 /playwright-report/
+
+# locally installed agent skills (not part of the app)
+.claude/skills/

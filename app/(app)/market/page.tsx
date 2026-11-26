@@ -1,7 +1,7 @@
-import { PageHeader } from '@/components/shell/page-header';
+import { MarketScreen } from '@/features/market/market-screen';
 
 export const metadata = { title: 'Market' };
 
 export default function Page() {
-  return <PageHeader title="Market" />;
+  return <MarketScreen />;
 }

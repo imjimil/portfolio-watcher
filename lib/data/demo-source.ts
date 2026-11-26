@@ -13,7 +13,7 @@ function uid() {
  * adding and deleting without an account; nothing leaves the browser.
  */
 export function createDemoSource(storage: Pick<Storage, 'getItem' | 'setItem'> | null = typeof window !== 'undefined' ? safeSession() : null): DataSource {
-  let state: DemoState = load(storage);
+  const state: DemoState = load(storage);
   const save = () => {
     try {
       storage?.setItem(KEY, JSON.stringify(state));

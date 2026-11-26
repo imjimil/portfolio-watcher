@@ -170,7 +170,7 @@ export function PerformanceChart({ points, baseline, markers = [], onScrub, heig
               <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <g key={`${points.length}-${points[0]?.t}`} className="transition-opacity duration-[180ms] ease-out starting:opacity-0">
+          <g key={`${points.length}-${points[0]?.t}`} className="motion-safe:animate-[fade-in_180ms_var(--ease-out)]">
             {baseline !== undefined && (
               <line
                 x1={0}

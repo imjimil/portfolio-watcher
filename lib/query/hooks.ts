@@ -93,6 +93,7 @@ export function useHistories(symbols: string[], range: Range, since?: number) {
   });
   const isLoading = results.some((r) => r.isLoading);
   const dataKey = results.map((r) => r.dataUpdatedAt).join(',');
+  const symbolKey = symbols.join(',');
   const data = useMemo(() => {
     const out: Record<string, PricePoint[]> = {};
     symbols.forEach((s, i) => {
@@ -100,8 +101,8 @@ export function useHistories(symbols: string[], range: Range, since?: number) {
       if (d) out[s] = d;
     });
     return out;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataKey, symbols.join(',')]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- results identity changes every render; dataKey tracks content
+  }, [dataKey, symbolKey]);
   return { data, isLoading, isError: results.some((r) => r.isError) };
 }
 
@@ -207,7 +208,8 @@ export function usePortfolioSeries(range: Range) {
 
   const points = useMemo<SeriesPoint[]>(() => {
     if (view.status !== 'ready' || !view.fx || hist.isLoading) return [];
-    const now = Date.now();
+    // "Now" is when the quotes were fetched, so the chart ends exactly at the hero value.
+    const now = view.lastUpdated;
     const prices: Record<string, PricePoint[]> = {};
     const currencies: Record<string, Currency> = {};
     let earliest = Infinity;
@@ -231,7 +233,7 @@ export function usePortfolioSeries(range: Range) {
       from = Number.isFinite(earliest) ? earliest : now - 7 * DAY;
     }
     return buildSeries(txs, prices, currencies, view.fx, from, now + 1);
-  }, [view.status, view.fx, view.quotes, hist.isLoading, hist.data, symbols, txs, range, since]);
+  }, [view.status, view.fx, view.quotes, view.lastUpdated, hist.isLoading, hist.data, symbols, txs, range, since]);
 
   return { status: view.status === 'ready' && hist.isLoading ? 'loading' : view.status, points, view };
 }

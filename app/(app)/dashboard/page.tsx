@@ -1,7 +1,7 @@
-import { PageHeader } from '@/components/shell/page-header';
+import { HomeScreen } from '@/features/home/home-screen';
 
 export const metadata = { title: 'Home' };
 
 export default function Page() {
-  return <PageHeader title="Home" />;
+  return <HomeScreen />;
 }

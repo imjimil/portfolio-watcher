@@ -24,7 +24,7 @@ export function foldAllocation(items: AllocationItem[]): (AllocationItem & { oth
 export function AllocationBar({ items, className, legend = true }: { items: AllocationItem[]; className?: string; legend?: boolean }) {
   const folded = foldAllocation(items);
   return (
-    <div className={className}>
+    <div className={cn('@container', className)}>
       <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={`Allocation: ${folded.map((s) => `${s.label} ${s.weight.toFixed(0)}%`).join(', ')}`}>
         {folded.map((s, i) => (
           <div
@@ -35,9 +35,9 @@ export function AllocationBar({ items, className, legend = true }: { items: Allo
         ))}
       </div>
       {legend && (
-        <ul className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+        <ul className="mt-4 grid grid-cols-1 gap-x-8 @[30rem]:grid-cols-2">
           {folded.map((s, i) => (
-            <li key={s.key} className="flex items-center gap-3 border-b border-line py-2.5 last:border-b-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
+            <li key={s.key} className="flex items-center gap-3 border-b border-line py-2.5 last:border-b-0 @[30rem]:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
               <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: color(i, s.other) }} />
               <span className={cn('type-ui min-w-0 flex-1 truncate', s.other ? 'text-ink-2' : 'text-ink')}>{s.label}</span>
               {s.value && <span className="type-meta num text-ink-3">{s.value}</span>}

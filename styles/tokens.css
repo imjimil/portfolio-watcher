@@ -196,3 +196,18 @@
     opacity: 0.55;
   }
 }
+
+/* NumberFlow hero: dim the cents (shadow parts) */
+.hero-amount::part(fraction),
+.hero-amount::part(decimal) {
+  color: var(--color-ink-3);
+}
+.hero-amount {
+  --number-flow-mask-height: 0.18em;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

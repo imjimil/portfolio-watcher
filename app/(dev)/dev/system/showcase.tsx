@@ -3,6 +3,11 @@
 import { DotsThree, PencilSimple, Trash } from '@phosphor-icons/react';
 import { useThemePreference } from '@/lib/theme';
 import { useState } from 'react';
+import { AllocationBar } from '@/components/charts/allocation-bar';
+import { IndexedLines } from '@/components/charts/indexed-lines';
+import { PerformanceChart } from '@/components/charts/performance-chart';
+import { RangeBar } from '@/components/charts/range-bar';
+import { Sparkline } from '@/components/charts/sparkline';
 import { Banner } from '@/components/ui/banner';
 import { Button, IconButton } from '@/components/ui/button';
 import { Chip, Tag } from '@/components/ui/chip';
@@ -16,12 +21,15 @@ import { ResponsiveSheet } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/toast';
 
+const demoPts = Array.from({ length: 60 }, (_, i) => ({ t: 1_700_000_000_000 + i * 86_400_000, v: 21000 + Math.sin(i / 6) * 600 + i * 22 }));
+
 export function SystemShowcase() {
   const { resolved, setPreference } = useThemePreference();
   const [period, setPeriod] = useState<'1d' | '1w' | '1m' | 'all'>('1m');
   const [chip, setChip] = useState('all');
   const [open, setOpen] = useState(false);
   const [sel, setSel] = useState('long');
+  const [scrub, setScrub] = useState<number | null>(null);
 
   return (
     <main className="mx-auto max-w-[1180px] px-5 pb-24 pt-8 lg:px-10">
@@ -97,6 +105,18 @@ export function SystemShowcase() {
           <p className="type-sentence text-ink-2">Buying 10 SHOP at $145.12 = $1,451.20 CAD.</p>
         </div>
       </ResponsiveSheet>
+
+      <SectionHeader title="Charts" />
+      <div className="space-y-6 rounded-group bg-surface p-5">
+        <p className="type-hero num">{scrub === null ? '$22,455.73' : `$${demoPts[scrub].v.toFixed(2)}`}</p>
+        <PerformanceChart points={demoPts} baseline={demoPts[0].v} markers={[{ t: demoPts[20].t, label: 'Bought 10 SHOP' }]} onScrub={setScrub} ariaLabel="Portfolio value, last month" />
+        <div className="flex items-center gap-6">
+          <Sparkline points={demoPts.slice(0, 40)} baseline={demoPts[0].v} />
+          <RangeBar className="max-w-xs" low={120} high={255.95} value={189.67} marks={[{ value: 210, label: 'Target 210' }]} lowLabel="120.00" highLabel="255.95" />
+        </div>
+        <AllocationBar items={[['HPS.A', 35], ['ATZ', 11], ['SHOP', 9], ['AMD', 6], ['SOFI', 5], ['HOOD', 5], ['RY', 4], ['ENB', 3]].map(([k, w]) => ({ key: String(k), label: String(k), weight: Number(w), value: '$1,234' }))} />
+        <IndexedLines ariaLabel="Compared with the market" series={[{ key: 'p', label: 'Your portfolio', points: demoPts }, { key: 's', label: 'S&P 500', points: demoPts.map((p, i) => ({ t: p.t, v: p.v * (1 + Math.sin(i / 9) * 0.02) })) }]} />
+      </div>
 
       <SectionHeader title="List" />
       <ListGroup>

@@ -4,7 +4,7 @@
   Light values live in @theme; dark values re-point the same variables under [data-theme="dark"].
 */
 
-@theme {
+@theme static {
   /* Surfaces & ink */
   --color-canvas: oklch(0.972 0.006 130);
   --color-surface: oklch(0.993 0.003 130);
